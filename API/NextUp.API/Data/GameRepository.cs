@@ -1,5 +1,4 @@
 ﻿using NextUp.API.Interfaces;
-using NextUp.API.Models.Domain;
 
 namespace NextUp.API.Data
 {
@@ -10,14 +9,6 @@ namespace NextUp.API.Data
         public GameRepository(ApplicationDbContext dbContext)
         {
             _dbContext = dbContext;
-        }
-
-        public async Task<Game> AddAsync(Game game)
-        {
-            await _dbContext.Games.AddAsync(game);
-            await _dbContext.SaveChangesAsync();
-
-            return game;
         }
     }
 }
