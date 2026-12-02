@@ -1,0 +1,22 @@
+<div class="input-group">
+    <label class="input-group-label">
+        {{ label() }}
+    </label>
+    <input class="input-group-text"
+        [type]="type()" [formControl]="control" [placeholder]="placeholder()">
+    @if (control.hasError('required') && control.touched) {
+        <div class="validation-hint">{{ label() }} is required</div>
+    }
+    @if (control.hasError('email') && control.touched) {
+        <div class="validation-hint">Invalid email address</div>
+    }
+    @if (control.hasError('minlength') && control.touched) {
+        <div class="validation-hint">{{ label() }} must be at least {{ control.errors?.['minlength'].requiredLength }} characters</div>
+    }
+    @if (control.hasError('maxlength') && control.touched) {
+        <div class="validation-hint">{{ label() }} cannot be longer than {{ control.errors?.['maxlength'].requiredLength }} characters</div>
+    }
+    @if (control.hasError('passwordMismatch') && control.touched) {
+        <div class="validation-hint">Passwords do not match</div>
+    }
+</div>

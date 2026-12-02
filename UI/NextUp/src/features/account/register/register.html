@@ -1,0 +1,8 @@
+<form [formGroup]="registerForm" class="register-form">
+    <app-text-input label="Username" placeholder="Unique username" formControlName="userName" />
+    <app-text-input label="Email" placeholder="you@example.com" formControlName="email" />
+    <app-text-input label="Password" placeholder="Between 8-16 characters" formControlName="password" type="password" />
+    <app-text-input label="Confirm Password" placeholder="Must match password" formControlName="confirmPassword" type="password" />
+
+    <button [disabled]="!registerForm.valid" class="btn btn-primary" type="button">Register</button>
+</form>

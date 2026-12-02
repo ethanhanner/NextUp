@@ -3,3 +3,27 @@ body {
     margin: 0;
     background-color: #F2F4F8;
 }
+
+.btn {
+    padding: 8px 15px;
+    border-radius: 5px;
+    border-width: 0px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    background-color: #CBD4E2;
+    color: #000;
+    cursor: default;
+}
+
+.btn-primary {
+    background-color: #0879D3;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #054E8A;
+}
