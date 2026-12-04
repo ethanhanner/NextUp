@@ -15,6 +15,7 @@
 
     .header {
         position: fixed;
+        display: grid;
         border-radius: 10px;
         width: 180px;
         padding: 20px 14px;

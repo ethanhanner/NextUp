@@ -13,4 +13,18 @@
             }
         </nav>
     </div>
+    <div class="header-user">
+        @if (accountService.currentUser(); as user) {
+            <div class="nav-user" tabindex="0" role="button" aria-haspopup="true">
+                <img [src]="user?.imageUrl || './user.png'" alt="user avatar" class="avatar">
+                <span>{{ user.userName }}</span>
+            </div>
+            <ul class="user-dropdown">
+                <li><a routerLink="/">Profile</a></li>
+                <li><a (click)="logout()">Logout</a></li>
+            </ul>
+        } @else {
+            <button class="btn login-button" [routerLink]="'/'" type="button">Login</button>
+        }
+    </div>
 </div>

@@ -3,6 +3,7 @@ import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validatio
 import { AccountService } from '../account-service';
 import { RegisterRequest } from '../account-models';
 import { TextInput } from '../../../shared/components/text-input/text-input';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule, TextInput],
@@ -12,6 +13,7 @@ import { TextInput } from '../../../shared/components/text-input/text-input';
 })
 export class Register {
   private accountService = inject(AccountService);
+  private router = inject(Router);
   private fb = inject(FormBuilder);
   protected registerReq = {} as RegisterRequest;
   protected registerForm: FormGroup;
@@ -27,6 +29,20 @@ export class Register {
     this.registerForm.controls['password'].valueChanges.subscribe(() => {
       this.registerForm.controls['confirmPassword'].updateValueAndValidity();
     });
+  }
+
+  register() {
+    if (this.registerForm.valid) {
+      const formData = { ...this.registerForm.value };
+      this.accountService.register(formData).subscribe({
+        next: () => {
+          this.router.navigateByUrl('/');
+        },
+        error: error => {
+          console.log(error);
+        }
+      });
+    }
   }
 
   matchValues(matchTo: string): ValidatorFn {

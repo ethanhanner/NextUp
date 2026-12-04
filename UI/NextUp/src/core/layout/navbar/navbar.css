@@ -1,3 +1,10 @@
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+
 .header-logo {
     display: flex;
     justify-content: center;
@@ -34,22 +41,86 @@
     background: #2C3A4E;
 }
 
+.header-user {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 160px;
+    background-color: #0F131A;
+    border: 1px solid #33445B;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+
+.nav-user:hover, .nav-user:focus-visible {
+    background-color: #161D27;
+    outline: none;
+}
+
+.nav-user .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 160px;
+    margin: 4px 0 0;
+    padding: 6px 0;
+    list-style: none;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.user-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 0;
+    right: 0;
+    height: 6px;
+}
+
+.user-dropdown li a {
+    display: block;
+    padding: 8px 16px;
+    color: #1f2937;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.user-dropdown li a:hover {
+    background-color: #f3f4f6;
+}
+
+.header-user:hover .user-dropdown, .header-user:focus-within .user-dropdown {
+    display: block;
+}
+
 @media (width > 760px) {
     .header-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
         background-color: #19212C;
         gap: 10px;
     }
 
-    .header-logo {
-        margin-left: 15px;
-    }
-
     .header-nav {
         display: block;
-        margin-right: 15px;
     }
 
     .nav-menu-btn {
@@ -65,17 +136,18 @@
 @media (width >= 1100px) {
     .header-top {
         flex-direction: column;
-    }
-
-    .header-logo {
-        margin-left: 0px;
+        padding: 0;
+        height: 100%;
     }
 
     .header-nav {
         display: flex;
         justify-content: flex-start;
         margin-top: 10px;
-        margin-right: 0px;
+    }
+
+    .header-user {
+        margin-top: auto;
     }
 
     .nav-menu-btn {
@@ -103,5 +175,27 @@
 
     .nav-menu-btn-title {
         margin-left: 10px;
+    }
+
+    .login-button {
+        width: 130px;
+    }
+
+    .user-dropdown {
+        top: 0;
+        left: 100%;
+        right: auto;
+        margin: 0 0 0 8px;
+    }
+
+    .user-dropdown::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -8px;
+        right: auto;
+        width: 8px;
+        height: auto;
     }
 }

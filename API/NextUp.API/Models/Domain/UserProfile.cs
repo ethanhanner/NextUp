@@ -8,8 +8,8 @@ namespace NextUp.API.Models.Domain
         public string Id { get; set; } = null!;
         public required string DisplayName { get; set; }
         public string? Description { get; set; }
-        public DateTime CreatedDate { get; set; } = DateTime.Now;
-        public DateTime LastActiveDate { get; set; } = DateTime.Now;
+        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+        public DateTime LastActiveDate { get; set; } = DateTime.UtcNow;
         public int? ProfileImageId { get; set; }
         public Image? ProfileImage { get; set; }
 

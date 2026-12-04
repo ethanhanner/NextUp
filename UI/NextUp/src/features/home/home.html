@@ -1,1 +1,8 @@
-<app-register />
+<div class="home-page">
+    @if (accountService.currentUser(); as user) {
+        <p>Logged in user: {{ user.userName }}</p>
+    } @else {
+        <button routerLink="/register" class="btn btn-primary" type="button">Register</button>
+        <button routerLink="/login" class="btn btn-primary" type="button">Login</button>
+    }
+</div>

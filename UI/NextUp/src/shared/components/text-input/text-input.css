@@ -8,6 +8,7 @@
 .input-group-label {
     margin-bottom: 4px;
     font-size: 14px;
+    font-weight: bold;
 }
 
 .validation-hint {

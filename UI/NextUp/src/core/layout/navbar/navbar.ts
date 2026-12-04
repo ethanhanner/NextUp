@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { lucideHouse, lucideBookMarked, lucideCircleStar } from '@ng-icons/lucide';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { NAV_ITEMS } from '../navigation-items';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AccountService } from '../../../features/account/account-service';
 
 @Component({
   imports: [NgIcon, RouterLink, RouterLinkActive],
@@ -18,5 +19,12 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   ]
 })
 export class Navbar {
+  protected accountService = inject(AccountService);
+  private router = inject(Router);
   protected readonly _items = NAV_ITEMS;
+
+  logout() {
+    this.accountService.logout();
+    this.router.navigateByUrl('/');
+  }
 }

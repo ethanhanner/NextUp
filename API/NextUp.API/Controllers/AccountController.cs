@@ -54,7 +54,7 @@ namespace NextUp.API.Controllers
         [HttpPost("login")]
         public async Task<ActionResult<UserDto>> Login(LoginDto loginDto)
         {
-            var user = await _unitOfWork.UserRepository.GetUserWithProfileAsync(loginDto.UserName);
+            var user = await _unitOfWork.UserRepository.GetUserWithProfileByUsernameAsync(loginDto.UserName);
             if (user == null) return Unauthorized("Invalid username or password");
             if (user.UserProfile == null) return NotFound("User profile not found");
 
@@ -70,7 +70,13 @@ namespace NextUp.API.Controllers
         [HttpPost("logout")]
         public async Task<ActionResult> Logout()
         {
-            throw new NotImplementedException();
+            await _userManager.Users.Where(x => x.Id == User.GetUserId())
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(x => x.RefreshToken, _ => null)
+                    .SetProperty(x => x.RefreshTokenExpiry, _ => null)
+                );
+            Response.Cookies.Delete("refreshToken");
+            return Ok();
         }
 
         [HttpPost("refresh-token")]
@@ -79,8 +85,9 @@ namespace NextUp.API.Controllers
             var refreshToken = Request.Cookies["refreshToken"];
             if (refreshToken == null) return NoContent();
 
-            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.RefreshToken == refreshToken && x.RefreshTokenExpiry > DateTime.Now);
+            var user = await _unitOfWork.UserRepository.GetUserWithProfileByRefreshTokenAsync(refreshToken);
             if (user == null) return Unauthorized();
+            if (user.UserProfile == null) return NotFound("User profile not found");
 
             await SetRefreshTokenCookie(user);
             return await user.ToDto(_tokenService);
@@ -90,7 +97,7 @@ namespace NextUp.API.Controllers
         {
             var refreshToken = _tokenService.GenerateRefreshToken();
             user.RefreshToken = refreshToken;
-            user.RefreshTokenExpiry = DateTime.Now.AddDays(7);
+            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
             await _userManager.UpdateAsync(user);
 
             var cookieOptions = new CookieOptions
@@ -98,7 +105,7 @@ namespace NextUp.API.Controllers
                 HttpOnly = true,
                 Secure = true,
                 SameSite = SameSiteMode.Strict,
-                Expires = DateTime.Now.AddDays(7)
+                Expires = DateTime.UtcNow.AddDays(7)
             };
 
             Response.Cookies.Append("refreshToken", refreshToken, cookieOptions);
