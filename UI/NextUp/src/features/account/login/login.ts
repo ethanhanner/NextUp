@@ -13,7 +13,7 @@ import { ToastService } from '../../../core/notifications/toast-service';
   templateUrl: './login.html',
 })
 export class Login {
-  private accountService = inject(AccountService);
+  protected accountService = inject(AccountService);
   private toastService = inject(ToastService);
   private router = inject(Router);
   private fb = inject(FormBuilder);

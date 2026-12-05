@@ -1,15 +1,20 @@
 <div class="register-page">
-    <h1>Register an Account</h1>
-    <p>Please provide the following details to register your account. You will log in with your username and password. Later, you can set a profile picture and display name if you'd like it to be different than your username.</p>
-    <form [formGroup]="registerForm" class="register-form">
-        <app-text-input label="Username" placeholder="Unique username" formControlName="userName" />
-        <app-text-input label="Email" placeholder="you@example.com" formControlName="email" />
-        <app-text-input label="Password" placeholder="Between 8-16 characters" formControlName="password" type="password" />
-        <app-text-input label="Confirm Password" placeholder="Must match password" formControlName="confirmPassword" type="password" />
+    @if (accountService.currentUser()) {
+        <h2>You cannot register an account because you are already logged in!</h2>
+    } @else {
+        <h1>Register an Account</h1>
+        <p>Please provide the following details to register your account. You will log in with your username and password. Later, you can set a profile picture and display name if you'd like it to be different than your username.</p>
+        <form [formGroup]="registerForm" class="register-form">
+            <app-text-input label="Username" placeholder="Unique username" formControlName="userName" />
+            <app-text-input label="Email" placeholder="you@example.com" formControlName="email" />
+            <app-text-input label="Password" placeholder="Between 8-16 characters" formControlName="password" type="password" />
+            <app-text-input label="Confirm Password" placeholder="Must match password" formControlName="confirmPassword" type="password" />
+        
+            <button (click)="register()" [disabled]="!registerForm.valid" class="btn btn-primary register-button" type="button">Register</button>
+            <span class="login-span">
+                Already have an account? <a routerLink="/login" class="login-link">Login</a>
+            </span>
+        </form>
+    }
     
-        <button (click)="register()" [disabled]="!registerForm.valid" class="btn btn-primary register-button" type="button">Register</button>
-        <span class="login-span">
-            Already have an account? <a routerLink="/login" class="login-link">Login</a>
-        </span>
-    </form>
 </div>

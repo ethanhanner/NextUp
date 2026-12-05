@@ -22,6 +22,36 @@ namespace NextUp.API.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("GameGenre", b =>
+                {
+                    b.Property<string>("GamesId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("GenresId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("GamesId", "GenresId");
+
+                    b.HasIndex("GenresId");
+
+                    b.ToTable("GameGenre");
+                });
+
+            modelBuilder.Entity("GamePlatform", b =>
+                {
+                    b.Property<string>("GamesId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("PlatformsId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("GamesId", "PlatformsId");
+
+                    b.HasIndex("PlatformsId");
+
+                    b.ToTable("GamePlatform");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -155,6 +185,31 @@ namespace NextUp.API.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("NextUp.API.Models.Domain.AgeRating", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("IGDBId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ImageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Rating")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ImageId");
+
+                    b.ToTable("AgeRatings");
+                });
+
             modelBuilder.Entity("NextUp.API.Models.Domain.AppUser", b =>
                 {
                     b.Property<string>("Id")
@@ -226,6 +281,79 @@ namespace NextUp.API.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("NextUp.API.Models.Domain.Game", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AgeRatingId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CoverArtId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<double>("CriticScore")
+                        .HasColumnType("float");
+
+                    b.Property<int>("IGDBId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("ReleaseDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Summary")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TimeToBeat")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AgeRatingId");
+
+                    b.HasIndex("CoverArtId")
+                        .IsUnique()
+                        .HasFilter("[CoverArtId] IS NOT NULL");
+
+                    b.ToTable("Games");
+                });
+
+            modelBuilder.Entity("NextUp.API.Models.Domain.Genre", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("IGDBId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Genres");
+                });
+
             modelBuilder.Entity("NextUp.API.Models.Domain.Image", b =>
                 {
                     b.Property<int>("Id")
@@ -241,6 +369,38 @@ namespace NextUp.API.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Images");
+                });
+
+            modelBuilder.Entity("NextUp.API.Models.Domain.Platform", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Abbreviation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("IGDBId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("LogoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LogoId")
+                        .IsUnique()
+                        .HasFilter("[LogoId] IS NOT NULL");
+
+                    b.ToTable("Platforms");
                 });
 
             modelBuilder.Entity("NextUp.API.Models.Domain.UserProfile", b =>
@@ -266,9 +426,41 @@ namespace NextUp.API.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ProfileImageId");
+                    b.HasIndex("ProfileImageId")
+                        .IsUnique()
+                        .HasFilter("[ProfileImageId] IS NOT NULL");
 
                     b.ToTable("UserProfiles");
+                });
+
+            modelBuilder.Entity("GameGenre", b =>
+                {
+                    b.HasOne("NextUp.API.Models.Domain.Game", null)
+                        .WithMany()
+                        .HasForeignKey("GamesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("NextUp.API.Models.Domain.Genre", null)
+                        .WithMany()
+                        .HasForeignKey("GenresId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GamePlatform", b =>
+                {
+                    b.HasOne("NextUp.API.Models.Domain.Game", null)
+                        .WithMany()
+                        .HasForeignKey("GamesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("NextUp.API.Models.Domain.Platform", null)
+                        .WithMany()
+                        .HasForeignKey("PlatformsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -322,6 +514,45 @@ namespace NextUp.API.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("NextUp.API.Models.Domain.AgeRating", b =>
+                {
+                    b.HasOne("NextUp.API.Models.Domain.Image", "Image")
+                        .WithMany()
+                        .HasForeignKey("ImageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Image");
+                });
+
+            modelBuilder.Entity("NextUp.API.Models.Domain.Game", b =>
+                {
+                    b.HasOne("NextUp.API.Models.Domain.AgeRating", "Rating")
+                        .WithMany()
+                        .HasForeignKey("AgeRatingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("NextUp.API.Models.Domain.Image", "CoverArt")
+                        .WithOne()
+                        .HasForeignKey("NextUp.API.Models.Domain.Game", "CoverArtId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CoverArt");
+
+                    b.Navigation("Rating");
+                });
+
+            modelBuilder.Entity("NextUp.API.Models.Domain.Platform", b =>
+                {
+                    b.HasOne("NextUp.API.Models.Domain.Image", "LogoImage")
+                        .WithOne()
+                        .HasForeignKey("NextUp.API.Models.Domain.Platform", "LogoId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("LogoImage");
+                });
+
             modelBuilder.Entity("NextUp.API.Models.Domain.UserProfile", b =>
                 {
                     b.HasOne("NextUp.API.Models.Domain.AppUser", "User")
@@ -331,8 +562,8 @@ namespace NextUp.API.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("NextUp.API.Models.Domain.Image", "ProfileImage")
-                        .WithMany()
-                        .HasForeignKey("ProfileImageId")
+                        .WithOne()
+                        .HasForeignKey("NextUp.API.Models.Domain.UserProfile", "ProfileImageId")
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("ProfileImage");

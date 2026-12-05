@@ -1,12 +1,16 @@
 <div class="login-page">
-    <h1>Account Login</h1>
-    <form [formGroup]="loginForm" class="login-form">
-        <app-text-input label="Username" placeholder="Your username (not display name)" formControlName="userName" />
-        <app-text-input label="Password" placeholder="Your password" formControlName="password" type="password" />
-
-        <button (click)="login()" class="btn btn-primary login-button" type="button">Login</button>
-        <span class="register-span">
-            Don't have an account? <a routerLink="/register" class="register-link">Register</a>
-        </span>
-    </form>
+    @if (accountService.currentUser(); as user) {
+        <h2>You are already logged in as: {{ user.userName }}</h2>
+    } @else {
+        <h1>Account Login</h1>
+        <form [formGroup]="loginForm" class="login-form">
+            <app-text-input label="Username" placeholder="Your username (not display name)" formControlName="userName" />
+            <app-text-input label="Password" placeholder="Your password" formControlName="password" type="password" />
+    
+            <button (click)="login()" class="btn btn-primary login-button" type="button">Login</button>
+            <span class="register-span">
+                Don't have an account? <a routerLink="/register" class="register-link">Register</a>
+            </span>
+        </form>
+    }
 </div>

@@ -8,6 +8,10 @@ namespace NextUp.API.Data
     {
         public DbSet<UserProfile> UserProfiles { get; set; }
         public DbSet<Image> Images { get; set; }
+        public DbSet<Genre> Genres { get; set; }
+        public DbSet<Platform> Platforms { get; set; }
+        public DbSet<AgeRating> AgeRatings { get; set; }
+        public DbSet<Game> Games { get; set; }
 
         public ApplicationDbContext(DbContextOptions options) : base(options)
         {
@@ -19,9 +23,37 @@ namespace NextUp.API.Data
 
             modelBuilder.Entity<UserProfile>()
                 .HasOne(u => u.ProfileImage)
-                .WithMany()
-                .HasForeignKey(u => u.ProfileImageId)
+                .WithOne()
+                .HasForeignKey<UserProfile>(u => u.ProfileImageId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Platform>()
+                .HasOne(p => p.LogoImage)
+                .WithOne()
+                .HasForeignKey<Platform>(p => p.LogoId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Game>()
+                .HasMany(g => g.Genres)
+                .WithMany(g => g.Games);
+
+            modelBuilder.Entity<Game>()
+                .HasMany(g => g.Platforms)
+                .WithMany(g => g.Games);
+
+            modelBuilder.Entity<Game>()
+                .HasOne(g => g.CoverArt)
+                .WithOne()
+                .HasForeignKey<Game>(g => g.CoverArtId)
+                .OnDelete(DeleteBehavior.SetNull)
+                .IsRequired(false);
+
+            modelBuilder.Entity<Game>()
+                .HasOne(g => g.Rating)
+                .WithMany()
+                .HasForeignKey(g => g.AgeRatingId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .IsRequired();
         }
     }
 }

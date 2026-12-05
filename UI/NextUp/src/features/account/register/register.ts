@@ -12,7 +12,7 @@ import { Router, RouterLink } from '@angular/router';
   templateUrl: './register.html',
 })
 export class Register {
-  private accountService = inject(AccountService);
+  protected accountService = inject(AccountService);
   private router = inject(Router);
   private fb = inject(FormBuilder);
   protected registerReq = {} as RegisterRequest;
