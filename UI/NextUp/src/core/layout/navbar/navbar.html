@@ -6,7 +6,7 @@
     <div class="header-nav">
         <nav class="nav-menu">
             @for(item of _items; track item.title) {
-                <button class="nav-menu-btn" [routerLink]="item.url" routerLinkActive="active">
+                <button class="nav-menu-btn" [routerLink]="item.url" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                     <ng-icon [name]="item.icon" />
                     <span class="nav-menu-btn-title">{{ item.title }}</span>
                 </button>
@@ -24,7 +24,7 @@
                 <li><a (click)="logout()">Logout</a></li>
             </ul>
         } @else {
-            <button class="btn login-button" [routerLink]="'/'" type="button">Login</button>
+            <button class="btn login-button" routerLink="/login" type="button">Login</button>
         }
     </div>
 </div>

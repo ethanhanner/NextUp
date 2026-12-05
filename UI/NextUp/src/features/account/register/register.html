@@ -8,5 +8,8 @@
         <app-text-input label="Confirm Password" placeholder="Must match password" formControlName="confirmPassword" type="password" />
     
         <button (click)="register()" [disabled]="!registerForm.valid" class="btn btn-primary register-button" type="button">Register</button>
+        <span class="login-span">
+            Already have an account? <a routerLink="/login" class="login-link">Login</a>
+        </span>
     </form>
 </div>

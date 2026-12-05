@@ -25,6 +25,7 @@
     background: 0px 0px;
     color: #fff;
     font-size: 16px;
+    cursor: pointer;
 }
 
 .mobile-navbar-btn.active {

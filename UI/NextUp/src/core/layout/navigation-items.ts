@@ -12,12 +12,12 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     title: 'Backlog',
-    url: '#',
+    url: '/backlog',
     icon: 'lucideBookMarked'
   },
   {
     title: 'Reviews',
-    url: '#',
+    url: '/reviews',
     icon: 'lucideCircleStar'
   }
 ];

@@ -5,5 +5,8 @@
         <app-text-input label="Password" placeholder="Your password" formControlName="password" type="password" />
 
         <button (click)="login()" class="btn btn-primary login-button" type="button">Login</button>
+        <span class="register-span">
+            Don't have an account? <a routerLink="/register" class="register-link">Register</a>
+        </span>
     </form>
 </div>

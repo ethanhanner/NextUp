@@ -1,0 +1,20 @@
+.login-button {
+    margin-right: 10px;
+}
+
+.register-span {
+    font-size: 14px;
+}
+
+.register-link {
+    text-decoration: none;
+    color: #0879D3;
+}
+
+.register-link:visited {
+    color: #0879D3;
+}
+
+.register-link:hover {
+    color: #62B5F9;
+}
