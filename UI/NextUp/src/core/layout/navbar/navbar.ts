@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { lucideHouse, lucideBookMarked, lucideCircleStar } from '@ng-icons/lucide';
+import { lucideHouse, lucideBookMarked, lucideCircleStar, lucideShield, lucideShieldBan } from '@ng-icons/lucide';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { NAV_ITEMS } from '../navigation-items';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -14,7 +14,8 @@ import { AccountService } from '../../../features/account/account-service';
     provideIcons({
       lucideHouse,
       lucideBookMarked,
-      lucideCircleStar
+      lucideCircleStar,
+      lucideShieldBan
     })
   ]
 })

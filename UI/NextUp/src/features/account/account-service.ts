@@ -9,7 +9,9 @@ import { tap } from "rxjs";
 })
 export class AccountService {
     private api = inject(ApiClientService);
+    private refreshTimer?: ReturnType<typeof setInterval>;
     currentUser = signal<User | null>(null);
+
     
     register(request: RegisterRequest) {
         return this.api.post<RegisterRequest, User>(ApiEndpoints.account.register, request).pipe(
@@ -37,6 +39,7 @@ export class AccountService {
         this.api.post<{}, {}>(ApiEndpoints.account.logout, {}).subscribe({
             next: () => {
                 this.currentUser.set(null);
+                this.stopTokenRefreshInterval();
             }
         });
     }
@@ -58,7 +61,9 @@ export class AccountService {
     }
 
     startTokenRefreshInterval() {
-        setInterval(() => {
+        if (this.refreshTimer) return;
+
+        this.refreshTimer = setInterval(() => {
             this.api.post<{}, User>(ApiEndpoints.account.refreshToken, {}).subscribe({
                 next: user => {
                     this.setCurrentUser(user);
@@ -68,6 +73,13 @@ export class AccountService {
                 }
             })
         }, 5 * 60 * 1000);
+    }
+    
+    stopTokenRefreshInterval() {
+        if (this.refreshTimer) {
+            clearInterval(this.refreshTimer);
+            this.refreshTimer = undefined;
+        }
     }
 
     private getRolesFromToken(user: User): string[] {

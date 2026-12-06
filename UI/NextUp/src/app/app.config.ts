@@ -21,13 +21,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideAppInitializer(async () => {
       const initService = inject(AppInitService);
-      return new Promise<void>((resolve) => {
-        try {
-          return lastValueFrom(initService.initialize());
-        } finally {
-          resolve();
-        }
-      })
+      await lastValueFrom(initService.initialize());
     })
   ]
 };

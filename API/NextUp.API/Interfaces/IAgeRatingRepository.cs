@@ -1,0 +1,10 @@
+﻿using NextUp.API.Models.Domain;
+
+namespace NextUp.API.Interfaces
+{
+    public interface IAgeRatingRepository
+    {
+        void Update(AgeRating ageRating);
+        void AddAgeRating(AgeRating ageRating);
+    }
+}

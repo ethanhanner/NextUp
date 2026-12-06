@@ -7,12 +7,14 @@ namespace NextUp.API.Data
     {
         private readonly ApplicationDbContext _context;
         public IGameRepository GameRepository { get; private set; }
+        public IAgeRatingRepository AgeRatingRepository { get; private set; }
         public IUserRepository UserRepository { get; private set; }
 
         public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
             GameRepository = new GameRepository(_context);
+            AgeRatingRepository = new AgeRatingRepository(_context);
             UserRepository = new UserRepository(_context);
         }
 

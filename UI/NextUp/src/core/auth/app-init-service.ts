@@ -9,13 +9,6 @@ export class AppInitService {
     private accountService = inject(AccountService);
 
     initialize() {
-        return this.accountService.refreshToken().pipe(
-            tap(user => {
-                if (user) {
-                    this.accountService.setCurrentUser(user);
-                    this.accountService.startTokenRefreshInterval();
-                }
-            })
-        );
+        return this.accountService.refreshToken();
     }
 }
