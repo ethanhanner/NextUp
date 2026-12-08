@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { AccountService } from '../account-service';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LoginRequest } from '../account-models';
-import { TextInput } from '../../../shared/components/text-input/text-input';
 import { Router, RouterLink } from '@angular/router';
-import { ToastService } from '../../../core/notifications/toast-service';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AccountService } from '../account-service';
+import { LoginRequest } from '../models/requests';
+import { TextInput } from '@shared/components/text-input/text-input';
+import { ToastService } from '@core/notifications/toast-service';
 
 @Component({
   imports: [ReactiveFormsModule, TextInput, RouterLink],

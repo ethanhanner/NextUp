@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Navbar } from '../core/layout/navbar/navbar';
-import { MobileNavbar } from '../core/layout/mobile-navbar/mobile-navbar';
-import { ToastContainer } from '../core/notifications/toast-container/toast-container';
+import { Navbar } from '@core/layout/navbar/navbar';
+import { MobileNavbar } from '@core/layout/mobile-navbar/mobile-navbar';
+import { ToastContainer } from '@core/notifications/toast-container/toast-container';
 
 
 @Component({

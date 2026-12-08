@@ -5,5 +5,8 @@ export const ApiEndpoints = {
         logout: 'account/logout',
         register: 'account/register',
         refreshToken: 'account/refresh-token'
+    },
+    admin: {
+        addRating: 'admin/add-age-rating'
     }
 }

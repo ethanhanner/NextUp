@@ -8,8 +8,7 @@ export const adminGuard: CanActivateFn = (route, state) => {
   const toast = inject(ToastService);
   const router = inject(Router);
 
-  if (accountService.currentUser()?.roles.includes('Admin') 
-    || accountService.currentUser()?.roles.includes('Moderator')) {
+  if (accountService.isAdmin() || accountService.isModerator()) {
       return true;
   } else {
     toast.error('You are not authorized to access this page.');

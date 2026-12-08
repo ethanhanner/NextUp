@@ -1,6 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { AccountService } from "../../features/account/account-service";
-import { tap } from "rxjs";
+import { AccountService } from "@features/account/account-service";
 
 @Injectable({
     providedIn: 'root'

@@ -1,8 +1,9 @@
-import { inject, Injectable, signal } from "@angular/core";
-import { ApiClientService } from "../../core/http/api-client-service";
-import { LoginRequest, RegisterRequest, User } from "./account-models";
-import { ApiEndpoints } from "../../core/http/endpoints";
+import { computed, inject, Injectable, signal } from "@angular/core";
 import { tap } from "rxjs";
+import { LoginRequest, RegisterRequest } from "./models/requests";
+import { ApiClientService } from "@core/http/api-client-service";
+import { ApiEndpoints } from "@core/http/endpoints";
+import { User } from "@core/models/user";
 
 @Injectable({
     providedIn: 'root'
@@ -12,6 +13,9 @@ export class AccountService {
     private refreshTimer?: ReturnType<typeof setInterval>;
     currentUser = signal<User | null>(null);
 
+    readonly isLoggedIn = computed(() => !!this.currentUser());
+    readonly isAdmin = computed(() => this.currentUser()?.roles.includes('Admin') ?? false);
+    readonly isModerator = computed(() => this.currentUser()?.roles.includes('Moderator') ?? false);
     
     register(request: RegisterRequest) {
         return this.api.post<RegisterRequest, User>(ApiEndpoints.account.register, request).pipe(

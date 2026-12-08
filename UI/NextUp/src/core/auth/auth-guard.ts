@@ -8,7 +8,7 @@ export const authGuard: CanActivateFn = () => {
   const toastService = inject(ToastService);
   const router = inject(Router);
 
-  if (accountService.currentUser()) return true;
+  if (accountService.isLoggedIn()) return true;
   else {
     toastService.error('Please login to continue.');
     return router.createUrlTree(['/login']);

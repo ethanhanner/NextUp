@@ -1,0 +1,11 @@
+<form [formGroup]="addRatingForm" (ngSubmit)="onSubmitNewRating()" class="add-rating-form">
+    <app-text-input label="Rating Name" placeholder="Abbreviation of the rating" formControlName="rating" />
+    <app-text-input label="IGDB ID" placeholder="ID of the rating on IGDB" formControlName="igdbId" />
+    
+    <div class="image-upload-container">
+        <label for="image" class="image-label">Rating Image</label>
+        <input id="image" class="image-input" type="file" accept="image/*" (change)="onFileSelected($event)" />
+    </div>
+
+    <button type="submit" [disabled]="!addRatingForm.valid" class="btn btn-primary submit-btn">Add Rating</button>
+</form>

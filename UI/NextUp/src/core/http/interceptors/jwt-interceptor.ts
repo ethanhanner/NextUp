@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { AccountService } from '../../../features/account/account-service';
-import { environment } from '../../../environments/environment';
+import { AccountService } from '@features/account/account-service';
+import { environment } from '@env/environment';
 
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const accountService = inject(AccountService);

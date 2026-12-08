@@ -11,7 +11,7 @@
                     <span class="nav-menu-btn-title">{{ item.title }}</span>
                 </button>
             }
-            @if (accountService.currentUser()?.roles.includes('Admin') || accountService.currentUser()?.roles.includes('Moderator')) {
+            @if (accountService.isAdmin() || accountService.isModerator()) {
                 <button class="nav-menu-btn" routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                     <ng-icon name="lucideShieldBan" />
                     <span class="nav-menu-btn-title">Admin</span>

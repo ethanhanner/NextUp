@@ -1,8 +1,14 @@
 <nav class="mobile-navbar">
     @for(item of _items; track item.title) {
-        <button type="button" class="mobile-navbar-btn" [routerLink]="item.url" routerLinkActive="active">
+        <button type="button" class="mobile-navbar-btn" [routerLink]="item.url" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
             <ng-icon [name]="item.icon" />
             <span class="mobile-navbar-btn-title">{{ item.title }}</span>
+        </button>
+    }
+    @if (accountService.isAdmin() || accountService.isModerator()) {
+        <button type="button" class="mobile-navbar-btn" routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <ng-icon name="lucideShieldBan" />
+            <span class="mobile-navbar-btn-title">Admin</span>
         </button>
     }
 </nav>

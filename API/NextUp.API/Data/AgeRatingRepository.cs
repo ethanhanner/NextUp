@@ -18,6 +18,13 @@ namespace NextUp.API.Data
             _context.AgeRatings.Add(ageRating);
         }
 
+        public async Task<AgeRating?> GetAgeRatingByIGDBId(int igdbId)
+        {
+            return await _context.AgeRatings
+                .Include(i => i.Image)
+                .SingleOrDefaultAsync(i => i.IGDBId == igdbId);
+        }
+
         public void Update(AgeRating ageRating)
         {
             _context.Entry(ageRating).State = EntityState.Modified;

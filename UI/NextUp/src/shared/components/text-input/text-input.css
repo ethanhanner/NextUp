@@ -11,6 +11,20 @@
     font-weight: bold;
 }
 
+.input-group-text {
+    border: 1px solid #CCC;
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group-text:focus {
+    border-color: #36C7F8;
+    box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.2);
+}
+
 .validation-hint {
     color: #ED5D5E;
     font-size: 12px;

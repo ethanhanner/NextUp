@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { AccountService } from '../account-service';
-import { RegisterRequest } from '../account-models';
-import { TextInput } from '../../../shared/components/text-input/text-input';
-import { Router, RouterLink } from '@angular/router';
+import { RegisterRequest } from '../models/requests';
+import { TextInput } from '@shared/components/text-input/text-input';
 
 @Component({
   imports: [ReactiveFormsModule, TextInput, RouterLink],

@@ -1,8 +1,10 @@
-﻿namespace NextUp.API.Interfaces
+﻿using NextUp.API.Common;
+
+namespace NextUp.API.Interfaces
 {
     public interface IUploadService
     {
-        Task<string> UploadImageAsync(IFormFile file);
-        Task DeleteImageAsync(string imageName);
+        Task<Result<string>> UploadImageAsync(IFormFile file);
+        void DeleteImage(string imageName);
     }
 }
