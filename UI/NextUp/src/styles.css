@@ -4,6 +4,18 @@ body {
     background-color: #F2F4F8;
 }
 
+@media (width >= 1100px) {
+    body {
+        max-width: 1680px;
+        margin: auto;
+    }
+}
+
+
+/* **************************************************************************
+            Buttons
+*************************************************************************** */
+
 .btn {
     padding: 8px 15px;
     border-radius: 5px;
@@ -19,6 +31,10 @@ body {
     cursor: default;
 }
 
+.btn:disabled:hover {
+    background-color: #CBD4E2;
+}
+
 .btn-primary {
     background-color: #0879D3;
     color: #fff;
@@ -28,13 +44,70 @@ body {
     background-color: #054E8A;
 }
 
-.btn-primary:disabled:hover {
-    background-color: #CBD4E2;
+.btn-neutral {
+    background-color: #6F8AAE;
+    color: #fff;
 }
 
-@media (width >= 1100px) {
-    body {
-        max-width: 1680px;
-        margin: auto;
-    }
+.btn-neutral:hover {
+    background-color: #516B90;
+}
+
+
+/* **************************************************************************
+            Forms and inputs
+*************************************************************************** */
+.file-upload-container {
+    margin: 15px 0;
+}
+
+.file-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.file-input {
+    background-color: #FFF;
+    border: 1px solid #CCC;
+    border-radius: 6px;
+    padding: 0px;
+    width: 340px;
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.file-input::file-selector-button {
+    height: 100%;
+    padding: 6px 8px;
+    margin-right: 10px;
+    border: none;
+    background-color: #2C3A4E;
+    color: #FFF;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.file-input::file-selector-button:hover {
+    background-color: #19212C;
+}
+
+
+/* **************************************************************************
+            Modals
+*************************************************************************** */
+
+.modal {
+    border: none;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
 }

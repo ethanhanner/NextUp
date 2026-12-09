@@ -53,5 +53,24 @@ namespace NextUp.API.Controllers
 
             return ageRating.ToDto();
         }
+
+        [Authorize(Policy = "RequireAdminRole")]
+        [HttpGet("get-age-ratings")]
+        public async Task<ActionResult<IReadOnlyList<AgeRatingDto>>> GetAgeRatings()
+        {
+            var ageRatings = await _unitOfWork.AgeRatingRepository.GetAllAsync();
+            List<AgeRatingDto> dtos = [];
+            foreach (var rating in ageRatings)
+            {
+                var dto = new AgeRatingDto
+                {
+                    Rating = rating.Rating,
+                    IGDBId = rating.IGDBId,
+                    ImageUrl = rating.Image.Url
+                };
+                dtos.Add(dto);
+            }
+            return Ok(dtos);
+        }
     }
 }

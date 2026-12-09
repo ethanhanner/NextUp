@@ -1,47 +1,38 @@
-import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TextInput } from '@shared/components/text-input/text-input';
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { AdminService } from '../admin-service';
 import { ToastService } from '@core/notifications/toast-service';
+import { AddRatingModal } from './add-rating-modal/add-rating-modal';
+import { AgeRating } from '@core/models/age-rating';
 
 @Component({
-  imports: [ReactiveFormsModule, TextInput],
+  imports: [ReactiveFormsModule, AddRatingModal],
   selector: 'app-ratings',
   styleUrl: './ratings.css',
   templateUrl: './ratings.html',
 })
-export class Ratings {
+export class Ratings implements OnInit {
+  @ViewChild('addRatingModal') addModal!: AddRatingModal;
   private adminService = inject(AdminService);
   private toastService = inject(ToastService);
-  private fb = inject(FormBuilder);
-  protected addRatingForm: FormGroup;
+  protected ratings = signal<AgeRating[]>([]);
 
-  constructor() {
-    this.addRatingForm = this.fb.group({
-      rating: ['', Validators.required],
-      igdbId: [null as number | null, [Validators.required, Validators.pattern(/^[0-9]+$/)]],
-      image: [null as File | null, Validators.required]
+  ngOnInit(): void {
+    this.getAgeRatings();
+  }
+
+  getAgeRatings() {
+    this.adminService.getAgeRatings().subscribe({
+      next: ratings => this.ratings.set(ratings)
     });
   }
 
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const selectedFile = input.files[0];
-      this.addRatingForm.patchValue({ image: selectedFile });
-      this.addRatingForm.get('image')?.updateValueAndValidity();
-    }
+  openAddRatingModal() {
+    this.addModal.open();
   }
 
-  onSubmitNewRating(): void {
-    if (this.addRatingForm.invalid) return;
-
-    const formData = new FormData();
-    formData.append('rating', this.addRatingForm.value.rating!);
-    formData.append('igdbId', this.addRatingForm.value.igdbId!);
-    formData.append('imageUpload', this.addRatingForm.value.image!);
-
-    this.adminService.addAgeRating(formData).subscribe({
+  onSubmitNewRating(data: FormData): void {
+    this.adminService.addAgeRating(data).subscribe({
       next: rating => {
         console.log(rating);
         this.toastService.success('New rating added');

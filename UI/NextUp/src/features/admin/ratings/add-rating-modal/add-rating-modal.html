@@ -1,0 +1,14 @@
+<dialog #addRatingModal class="modal">
+    <form [formGroup]="addRatingForm" (ngSubmit)="submit()" class="add-rating-form">
+        <app-text-input label="Rating Name" placeholder="Abbreviation of the rating" formControlName="rating" />
+        <app-text-input label="IGDB ID" placeholder="ID of the rating on IGDB" formControlName="igdbId" type="number" />
+    
+        <div class="file-upload-container">
+            <label for="add-image-input" class="file-label">Rating Image</label>
+            <input id="add-image-input" class="file-input" type="file" accept="image/*" (change)="onFileSelected($event)" />
+        </div>
+
+        <button type="submit" [disabled]="!addRatingForm.valid" class="btn btn-primary submit-btn">Add Rating</button>
+        <button type="button" (click)="close()" class="btn btn-neutral close-btn">Close</button>
+    </form>
+</dialog>
