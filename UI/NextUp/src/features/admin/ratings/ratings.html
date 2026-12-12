@@ -1,11 +1,24 @@
 <div class="ratings-page">
-    @for (rating of ratings(); track rating.id) {
-        <img src="{{rating.imageUrl}}" alt="{{rating.rating}} Rating" class="rating-image">
-    }
+    <h1 class="title">ESRB Age Rating Categories</h1>
+    <div class="ratings-container">
+        @for (rating of ratings(); track rating.id) {
+            <img 
+                [src]="rating.imageUrl"
+                [alt]="rating.rating + ' Rating'"
+                class="rating-image"
+                (click)="openRatingDetailsModal(rating)">
+        }
+    </div>
+    <p>Click on a rating to see details and edit.</p>
 
-    <button (click)="openAddRatingModal()" class="btn btn-primary">Add Rating</button>
+    <div class="button-container">
+        <button (click)="openAddRatingModal()" class="btn btn-primary add-rating-btn">Add Rating</button>
+    </div>
 </div>
 
 
 <app-add-rating-modal #addRatingModal
-    (submitData)="onSubmitNewRating($event)" />
+    (submitData)="addNewRating($event)" />
+
+<app-rating-details-modal #ratingDetailsModal
+    [selectedRating]="selectedRating()" (updateData)="updateRating($event)" />

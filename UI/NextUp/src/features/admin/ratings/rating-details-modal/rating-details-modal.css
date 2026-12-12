@@ -1,0 +1,46 @@
+.details-modal {
+    max-width: 325px;
+}
+
+.rating-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.current-image {
+    width: 76px;
+    height: 113px;
+    margin-bottom: 10px;
+}
+
+.text-input {
+    display: inline-block;
+    width: 350px;
+}
+
+.action-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.action-btn {
+    display: flex;
+}
+
+.btn-text {
+    margin-left: 3px;
+}
+
+@media (width > 760px) {
+    .details-modal {
+        max-width: 446px;
+    }
+    
+    .rating-wrapper {
+        flex-direction: row;
+        gap: 20px;
+    }
+}

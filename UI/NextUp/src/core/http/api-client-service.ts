@@ -24,6 +24,10 @@ export class ApiClientService {
         return this.http.post<TResponse>(this.buildUrl(endpoint), body, this.buildOptions(options));
     }
 
+    put<TRequest, TResponse>(endpoint: string, body: TRequest, options?: ApiRequestOptions): Observable<TResponse> {
+        return this.http.put<TResponse>(this.buildUrl(endpoint), body, this.buildOptions(options));
+    }
+
     patch<TRequest, TResponse>(endpoint: string, body: TRequest, options?: ApiRequestOptions): Observable<TResponse> {
         return this.http.patch<TResponse>(this.buildUrl(endpoint), body, this.buildOptions(options));
     }

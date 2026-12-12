@@ -1,0 +1,35 @@
+<dialog #detailsModal class="modal details-modal">
+    <form [formGroup]="editRatingForm" (ngSubmit)="saveChanges()" class="edit-rating-form">
+        <div class="rating-wrapper">
+            <img [src]="selectedRating()?.imageUrl" [alt]="selectedRating()?.rating + ' Rating'" class="current-image">
+            <div class="info-container">
+                    <app-text-input label="Rating Name" placeholder="Abbreviation of the rating" formControlName="rating" class="text-input"/>
+                    <app-text-input label="IGDB ID" placeholder="ID of the rating on IGDB" formControlName="igdbId" type="number" class="text-input" />
+
+                    @if (editMode()) {
+                        <div class="file-upload-container">
+                            <label for="update-image-input" class="file-label">Replace Image</label>
+                            <input id="update-image-input" class="file-input" type="file" accept="image/*" (change)="onFileSelected($event)" />
+                        </div>
+                    }
+            </div> 
+        </div>
+        <div class="action-container">
+            @if (editMode()) {
+                <button class="btn btn-danger action-btn" (click)="cancelEdit()" type="button">
+                    <ng-icon name="lucideCircleX" /><span class="btn-text">Cancel</span>
+                </button>
+                <button class="btn btn-success action-btn" type="submit">
+                    <ng-icon name="lucideSave" /><span class="btn-text">Save</span>
+                </button>
+            } @else {
+                <button class="btn btn-primary action-btn" (click)="enableEditMode()" type="button">
+                    <ng-icon name="lucidePencil" /><span class="btn-text">Edit</span>
+                </button>
+                <button class="btn btn-neutral action-btn" (click)="close()" type="button">
+                    Close
+                </button>
+            }
+        </div>
+    </form>
+</dialog>

@@ -1,4 +1,21 @@
+.title {
+    font-size: 20px;
+}
+
+.ratings-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    background-color: #D8DFE9;
+    padding: 10px;
+    border-radius: 8px;
+    width: min(100%, 516px);
+    box-sizing: border-box;
+}
+
 .rating-image {
     width: 76px;
     height: 113px;
+    cursor: pointer;
 }

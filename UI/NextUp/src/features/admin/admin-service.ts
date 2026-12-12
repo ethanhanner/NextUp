@@ -13,17 +13,27 @@ export class AdminService {
     private assetService = inject(AssetService);
 
     addAgeRating(request: FormData) {
-        return this.api.post<FormData, AgeRating>(ApiEndpoints.admin.addRating, request);
+        return this.api.post<FormData, AgeRating>(ApiEndpoints.admin.ratings.add, request).pipe(
+            map(rating => this.mapRating(rating))
+        );
+    }
+
+    editAgeRating(id: number, data: FormData) {
+        return this.api.put<FormData, AgeRating>(ApiEndpoints.admin.ratings.edit(id), data).pipe(
+            map(rating => this.mapRating(rating))
+        );
     }
 
     getAgeRatings() {
-        return this.api.get<AgeRating[]>(ApiEndpoints.admin.getRatings).pipe(
-            map(ratings =>
-                ratings.map(r => ({
-                    ...r,
-                    imageUrl: this.assetService.getImageUrl(r.imageUrl)
-                }))
-            )
+        return this.api.get<AgeRating[]>(ApiEndpoints.admin.ratings.getAll).pipe(
+            map(ratings => ratings.map(r => this.mapRating(r)))
         );
+    }
+
+    private mapRating(rating: AgeRating): AgeRating {
+        return {
+            ...rating,
+            imageUrl: this.assetService.getImageUrl(rating.imageUrl)
+        };
     }
 }

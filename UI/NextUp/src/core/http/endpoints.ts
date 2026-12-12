@@ -7,7 +7,10 @@ export const ApiEndpoints = {
         refreshToken: 'account/refresh-token'
     },
     admin: {
-        addRating: 'admin/add-age-rating',
-        getRatings: 'admin/get-age-ratings'
+        ratings: {
+            getAll: 'admin/get-age-ratings',
+            add: 'admin/add-age-rating',
+            edit: (id: number) => `admin/age-ratings/${id}`
+        }
     }
 }

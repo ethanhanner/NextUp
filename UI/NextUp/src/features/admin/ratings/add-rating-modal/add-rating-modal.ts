@@ -9,9 +9,9 @@ import { TextInput } from '@shared/components/text-input/text-input';
   templateUrl: './add-rating-modal.html',
 })
 export class AddRatingModal {
+  @ViewChild('addRatingModal') modalRef!: ElementRef<HTMLDialogElement>;
   private fb = inject(FormBuilder);
   protected addRatingForm: FormGroup;
-  @ViewChild('addRatingModal') modalRef!: ElementRef<HTMLDialogElement>;
   submitData = output<FormData>();
 
   constructor() {

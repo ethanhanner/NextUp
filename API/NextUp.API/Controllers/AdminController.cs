@@ -55,6 +55,52 @@ namespace NextUp.API.Controllers
         }
 
         [Authorize(Policy = "RequireAdminRole")]
+        [HttpPut("age-ratings/{id:int}")]
+        public async Task<ActionResult<AgeRatingDto>> EditAgeRating(int id, [FromForm]EditAgeRatingDto ratingDto)
+        {
+            var ageRating = await _unitOfWork.AgeRatingRepository.GetAgeRatingById(id);
+            
+            if (ageRating == null) return BadRequest("Could not find rating for update");
+
+            if (ageRating.IGDBId != ratingDto.IgdbId)
+            {
+                if (await _unitOfWork.AgeRatingRepository.GetAgeRatingByIGDBId(ratingDto.IgdbId) != null)
+                {
+                    return BadRequest("A rating already exists for the IGDB ID you are trying to update to");
+                }
+            }
+
+            ageRating.Rating = ratingDto.Rating;
+            ageRating.IGDBId = ratingDto.IgdbId;
+
+            bool imageUpdated = false;
+            string currentImageUrl = ageRating.Image.Url;
+            if (ratingDto.ImageUpload != null)
+            {
+                var uploadResult = await _uploadService.UploadImageAsync(ratingDto.ImageUpload);
+                if (!uploadResult.Success)
+                {
+                    return BadRequest(uploadResult.ErrorMessage);
+                }
+                ageRating.Image.Url = uploadResult.Value!;
+                imageUpdated = true;
+            }
+            
+            _unitOfWork.AgeRatingRepository.Update(ageRating);
+
+            if (await _unitOfWork.Save())
+            {
+                if (imageUpdated)
+                {
+                    _uploadService.DeleteImage(currentImageUrl);
+                }
+                return ageRating.ToDto();
+            }
+
+            return BadRequest("Error updating the age rating");
+        }
+
+        [Authorize(Policy = "RequireAdminRole")]
         [HttpGet("get-age-ratings")]
         public async Task<ActionResult<IReadOnlyList<AgeRatingDto>>> GetAgeRatings()
         {
@@ -64,6 +110,7 @@ namespace NextUp.API.Controllers
             {
                 var dto = new AgeRatingDto
                 {
+                    Id = rating.Id,
                     Rating = rating.Rating,
                     IGDBId = rating.IGDBId,
                     ImageUrl = rating.Image.Url

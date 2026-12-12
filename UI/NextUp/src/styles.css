@@ -53,6 +53,24 @@ body {
     background-color: #516B90;
 }
 
+.btn-danger {
+    background-color: #DC1818;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #931010;
+}
+
+.btn-success {
+    background-color: #8BA12B;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background-color: #708122;
+}
+
 
 /* **************************************************************************
             Forms and inputs
