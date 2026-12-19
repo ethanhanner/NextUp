@@ -1,0 +1,37 @@
+<div class="input-group">
+    <label class="input-group-label">
+        {{ label() }}
+    </label>
+    <input class="input-group-text" [class.input-error]="control.invalid && control.touched"
+        [type]="type()" [formControl]="control" [placeholder]="placeholder()">
+    @if (control.hasError('required') && control.touched) {
+        <p class="validation-hint">
+            <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
+            <span class="message">{{ label() }} is required.</span>
+        </p>
+    }
+    @if (control.hasError('email') && control.touched) {
+        <p class="validation-hint">
+            <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
+            <span class="message">Enter a valid email address (for example, name@domain.com).</span>
+        </p>
+    }
+    @if (control.hasError('minlength') && control.touched) {
+        <p class="validation-hint">
+            <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
+            <span class="message">{{ label() }} must be at least {{ control.errors?.['minlength'].requiredLength }} characters.</span>
+        </p>
+    }
+    @if (control.hasError('maxlength') && control.touched) {
+        <p class="validation-hint">
+            <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
+            <span class="message">{{ label() }} cannot be longer than {{ control.errors?.['maxlength'].requiredLength }} characters.</span>
+        </p>
+    }
+    @if (control.hasError('passwordMismatch') && control.touched) {
+        <p class="validation-hint">
+            <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
+            <span class="message">Passwords do not match. Re-enter the same password.</span>
+        </p>
+    }
+</div>

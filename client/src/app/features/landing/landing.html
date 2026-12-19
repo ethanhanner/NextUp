@@ -3,8 +3,8 @@
         <div class="landing-header-container">
             <img src="/nextup_logo.png" alt="NextUp Logo" class="landing-header-logo" />
             <nav aria-label="Account navigation" class="landing-header-nav">
-                <a class="landing-header-nav-link nav-link-login"><span>Log In</span></a>
-                <a class="landing-header-nav-link btn btn-primary"><span>Register</span></a>
+                <a routerLink="/login" class="landing-header-nav-link nav-link-login"><span>Log In</span></a>
+                <a routerLink="/register" class="landing-header-nav-link btn btn-primary"><span>Register</span></a>
             </nav>
         </div>
     </header>
@@ -21,11 +21,11 @@
                         </p>
                     </div>
                     <div class="intro-buttons">
-                        <a class="btn btn-primary">
+                        <a routerLink="/register" class="btn btn-primary">
                             <span class="material-symbols-outlined btn-icon" aria-hidden="true">person_add</span>
                             <span>Create Account</span>
                         </a>
-                        <a class="btn btn-secondary">
+                        <a routerLink="/login" class="btn btn-secondary">
                             <span class="material-symbols-outlined btn-icon login-icon" aria-hidden="true">login</span>
                             <span>Log In</span>
                         </a>
@@ -47,7 +47,7 @@
                 </div> 
             </section>
     
-            <section class="features-section" aria-label="What NextUp includes">
+            <section class="features-section" aria-label="NextUp's features">
                 <article class="feature-card">
                     <div class="icon-container">
                         <span class="material-symbols-outlined feature-icon icon-bookmarks" aria-hidden="true">bookmarks</span>
@@ -77,10 +77,10 @@
         <div class="landing-footer-container">
             <span class="footer-description">NextUp - Private Video Game Backlog & Review Tracker</span>
             <div class="footer-links-container">
-                <a class="footer-link footer-login">
+                <a routerLink="/login" class="footer-link footer-login">
                     <span>Log In</span>
                 </a>
-                <a class="footer-link footer-register">
+                <a routerLink="/register" class="footer-link footer-register">
                     <span>Register</span>
                 </a>
             </div>

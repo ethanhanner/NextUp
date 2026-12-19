@@ -1,0 +1,54 @@
+@use 'abstracts' as *;
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.input-group-label {
+    @include label-md;
+    color: var(--on-surface);
+}
+
+.input-group-text {
+    @include body-md;
+    color: var(--on-surface);
+    padding: 0.625rem 0.75rem;
+    background-color: var(--surface-container-low);
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+    width: 100%;
+    appearance: none;
+    margin: 0;
+
+    &:focus {
+        border-color: var(--primary);
+    }
+}
+
+.input-error {
+    border-color: var(--error);
+
+    &:focus {
+        border-color: var(--error);
+    }
+}
+
+.validation-hint {
+    color: var(--error);
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+
+    .error-icon {
+        flex-shrink: 0;
+        font-size: 14px;
+        letter-spacing: 0px;
+        font-weight: var(--font-regular);
+    }
+
+    .message {
+        @include body-sm;
+    }
+}

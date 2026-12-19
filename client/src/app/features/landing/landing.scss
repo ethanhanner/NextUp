@@ -109,7 +109,7 @@
         .btn-icon {
             font-size: 20px;
             letter-spacing: -0.1px;
-            font-weight: 600;
+            font-weight: var(--font-semibold);
         }
 
         .login-icon {
@@ -191,7 +191,7 @@
         .feature-icon {
             font-size: 20px;
             letter-spacing: -0.1px;
-            font-weight: 600;
+            font-weight: var(--font-semibold);
         }
 
         .icon-bookmarks {
