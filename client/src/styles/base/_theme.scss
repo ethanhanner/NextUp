@@ -1,0 +1,59 @@
+$font-family-display: 'Alatsi', sans-serif;
+$font-family-base: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-family-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+:root {
+    // Colors
+    --primary: #8DDDFF;
+    --on-primary: #003545;
+    --primary-container: #29C5F6;
+    --on-primary-container: #003545;
+    --secondary: #A1C9FF;
+    --on-secondary: #00325A;
+    --secondary-container: #0177CC;
+    --on-secondary-container: #FDFCFF;
+    --tertiary: #FFC4C0;
+    --on-tertiary: #68000F;
+    --tertiary-container: #FF9B97;
+    --on-tertiary-container: #68000F;
+    --brand-coral: #F05A5B;
+    --on-brand-coral: #2B0305;
+    --success: #34D399;
+    --on-success: #052E16;
+    --warning: #FBBF24;
+    --on-warning: #451A03;
+    --error: #FFB4AB;
+    --on-error: #690005;
+    --error-container: #93000A;
+    --on-error-container: #FFDAD6;
+    --background: #0B141E;
+    --on-background: #DAE3F1;
+    --surface: #0B141E;
+    --surface-dim: #0B141E;
+    --surface-bright: #313A45;
+    --surface-container-lowest: #060F18;
+    --surface-container-low: #131C26;
+    --surface-container: #17202A;
+    --surface-container-high: #222B35;
+    --surface-container-highest: #2D3640;
+    --on-surface: #DAE3F1;
+    --surface-variant: #3D484E;
+    --on-surface-variant: #BCC8CF;
+    --outline: #869399;
+    --outline-variant: #3D484E;
+    --inverse-surface: #DAE3F1;
+    --inverse-on-surface: #28313C;
+    --inverse-primary: #006783;
+    --shadow: #000000;
+    --scrim: #000000;
+
+    // Font families
+    --font-display: #{$font-family-display};
+    --font-base: #{$font-family-base};
+    --font-mono: #{$font-family-mono};
+
+    // Font sizes
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+}

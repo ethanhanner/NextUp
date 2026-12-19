@@ -1,0 +1,43 @@
+@use 'material-symbols/outlined';
+@use 'styles/base';
+@use 'styles/components';
+
+*, ::after, ::before {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+blockquote, dd, dl, figure, h1, h2, h3, h4, h5, h6, hr, p, pre {
+    margin: 0;
+}
+
+.bg-surface {
+    background-color: var(--surface);
+}
+
+.text-on-surface {
+    color: var(--on-surface)
+}
+
+.bg-surface-container {
+    background-color: var(--surface-container)
+}
+
+.sticky {
+    position: sticky;
+}
+
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}

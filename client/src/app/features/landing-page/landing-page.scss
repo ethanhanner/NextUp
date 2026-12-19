@@ -1,0 +1,330 @@
+@use 'abstracts' as *;
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 1024px;
+}
+
+.landing-header {
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--outline-variant);
+}
+
+.landing-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 16px;
+    max-width: 1152px;
+    margin: auto;
+}
+
+.landing-header-logo {
+    width: 175px;
+}
+
+.landing-header-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .nav-link-login {
+        @include label-lg;
+        @include transition-color;
+        padding: 0.5rem 1rem;
+        color: var(--on-surface-variant);
+        border-radius: 8px;
+        cursor: pointer;
+    
+        &:hover {
+            color: var(--on-surface);
+            background-color: var(--surface-container-high);
+        }
+    }
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 0%;
+}
+
+.landing-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1152px;
+    margin: auto;
+    padding: 32px 16px;
+}
+
+.hero-section {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    align-items: center;
+    gap: 32px;
+}
+
+.hero-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .intro-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .headline {
+        @include display-lg-mobile;
+        text-wrap: balance;
+    }
+
+    .description {
+        @include body-lg;
+        color: var(--on-surface-variant);
+        text-wrap: pretty;
+        max-width: 65ch;
+    }
+
+    .intro-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+
+        a {
+            display: inline-flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+        }
+
+        .btn-icon {
+            font-size: 20px;
+            letter-spacing: -0.1px;
+            font-weight: 600;
+        }
+
+        .login-icon {
+            color: var(--primary);
+        }
+    }
+}
+
+.hero-games {
+    .games-grid-container {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--surface-container);
+        border: 1px solid var(--outline-variant);
+        border-radius: 16px;
+        gap: 16px;
+        padding: 16px;
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .game-cover {
+            height: 11rem;
+            width: 100%;
+            object-fit: cover;
+            border: 1px solid var(--outline-variant);
+            border-radius: 8px;
+        }
+    }
+    
+    .tagline-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--outline-variant);
+        gap: 8px;
+        padding-top: 4px;
+
+        .tagline-body {
+            @include body-sm;
+        }
+
+        .tagline-mono {
+            @include mono-sm;
+            color: var(--primary);
+        }
+    }
+}
+
+.features-section {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 24px;
+    background-color: var(--surface-container);
+    border: 1px solid var(--outline-variant);
+    border-radius: 12px;
+
+    .icon-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 8px;
+        background-color: var(--surface-container-high);
+
+        .feature-icon {
+            font-size: 20px;
+            letter-spacing: -0.1px;
+            font-weight: 600;
+        }
+
+        .icon-bookmarks {
+            color: var(--primary);
+        }
+
+        .icon-schedule {
+            color: var(--secondary);
+        }
+
+        .icon-reviews {
+            color: var(--success);
+        }
+    }
+
+    .feature-headline {
+        @include title-lg;
+        color: var(--on-surface);
+    }
+
+    .feature-description {
+        @include body-md;
+        color: var(--on-surface-variant);
+        text-wrap: pretty;
+    }
+}
+
+.landing-footer {
+    border-top: 1px solid var(--outline-variant);
+    background-color: var(--surface-container-low);
+}
+
+.landing-footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 auto;
+    padding: 16px;
+    max-width: 1152px;
+
+    .footer-description {
+        @include body-sm;
+        color: var(--on-surface-variant);
+    }
+
+    .footer-links-container {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .footer-link {
+            @include label-md;
+            @include transition-color;
+            cursor: pointer;
+
+            &:hover {
+                color: var(--on-surface);
+            }
+        }
+
+        .footer-login {
+            color: var(--on-surface-variant);
+        }
+
+        .footer-register {
+            color: var(--primary);
+        }
+    }
+}
+
+@media (width >= 640px) {
+    .hero-games {
+        .games-grid-container {
+            .game-cover {
+                height: 12rem;
+            }
+        }
+    }
+
+    .landing-footer-container {
+        flex-direction: row;
+    }
+}
+
+
+@media (width >= 768px) {
+    .landing-header-container {
+        padding: 0.75rem 24px;
+    }
+    
+    .landing-content {
+        padding: 32px 24px;
+    }
+
+    .hero-intro {
+        .headline {
+            @include display-lg;
+        }
+    }
+
+    .features-section {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .landing-footer-container {
+        padding: 16px 24px;
+    }
+}
+
+@media (width >= 1024px) {
+    .landing-header-container {
+        padding: 0.75rem 32px;
+    }
+
+    .landing-content {
+        padding: 40px 32px;
+    }
+
+    .hero-section {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .hero-intro {
+        grid-column: span 7 / span 7;
+    }
+
+    .hero-games {
+        grid-column: span 5 / span 5;
+    }
+
+    .landing-footer-container {
+        padding: 16px 32px;
+    }
+}
