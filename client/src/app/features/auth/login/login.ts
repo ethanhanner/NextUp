@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LoginRequest } from '../models/requests';
+import { Router, RouterLink } from '@angular/router';
 import { TextInput } from '@shared/components/text-input/text-input';
-import { RouterLink } from '@angular/router';
+import { LoginRequest } from '@core/auth/requests';
+import { AuthService } from '@core/auth/auth-service';
 
 @Component({
   imports: [ReactiveFormsModule, TextInput, RouterLink],
@@ -11,6 +12,8 @@ import { RouterLink } from '@angular/router';
   templateUrl: './login.html',
 })
 export class Login {
+  private authService = inject(AuthService);
+  private router = inject(Router);
   private fb = inject(FormBuilder);
   protected loginReq = {} as LoginRequest;
   protected loginForm: FormGroup;
@@ -24,7 +27,15 @@ export class Login {
 
   login() {
     if (this.loginForm.valid) {
-
+      const formData = { ...this.loginForm.value };
+      this.authService.login(formData).subscribe({
+        next: () => {
+          this.router.navigateByUrl('/');
+        },
+        error: error => {
+          console.log(error);
+        }
+      });
     }
   }
 }
