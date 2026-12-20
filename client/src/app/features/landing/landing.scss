@@ -19,6 +19,14 @@
     padding: 0.75rem 16px;
     max-width: 1152px;
     margin: auto;
+
+    @include respond-to('medium') {
+        padding: 0.75rem 24px;
+    }
+
+    @include respond-to('large') {
+        padding: 0.75rem 32px;
+    }
 }
 
 .landing-header-logo {
@@ -59,6 +67,14 @@
     max-width: 1152px;
     margin: auto;
     padding: 32px 16px;
+
+    @include respond-to('medium') {
+        padding: 32px 24px;
+    }
+
+    @include respond-to('large') {
+        padding: 40px 32px;
+    }
 }
 
 .hero-section {
@@ -66,12 +82,20 @@
     grid-template-columns: repeat(1, minmax(0, 1fr));
     align-items: center;
     gap: 32px;
+
+    @include respond-to('large') {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
 }
 
 .hero-intro {
     display: flex;
     flex-direction: column;
     gap: 24px;
+
+    @include respond-to('large') {
+        grid-column: span 7 / span 7;
+    }
 
     .intro-copy {
         display: flex;
@@ -82,6 +106,10 @@
     .headline {
         @include display-lg-mobile;
         text-wrap: balance;
+
+        @include respond-to('medium') {
+            @include display-lg;
+        }
     }
 
     .description {
@@ -119,6 +147,10 @@
 }
 
 .hero-games {
+    @include respond-to('large') {
+        grid-column: span 5 / span 5;
+    }
+
     .games-grid-container {
         display: flex;
         flex-direction: column;
@@ -140,6 +172,10 @@
             object-fit: cover;
             border: 1px solid var(--outline-variant);
             border-radius: 8px;
+
+            @include respond-to('small') {
+                height: 12rem;
+            }
         }
     }
     
@@ -167,6 +203,10 @@
     grid-template-columns: repeat(1, minmax(0, 1fr));
     align-items: stretch;
     gap: 16px;
+
+    @include respond-to('medium') {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 .feature-card {
@@ -234,6 +274,18 @@
     padding: 16px;
     max-width: 1152px;
 
+    @include respond-to('small') {
+        flex-direction: row;
+    }
+
+    @include respond-to('medium') {
+        padding: 16px 24px;
+    }
+
+    @include respond-to('large') {
+        padding: 16px 32px;
+    }
+
     .footer-description {
         @include body-sm;
         color: var(--on-surface-variant);
@@ -261,70 +313,5 @@
         .footer-register {
             color: var(--primary);
         }
-    }
-}
-
-@media (width >= 640px) {
-    .hero-games {
-        .games-grid-container {
-            .game-cover {
-                height: 12rem;
-            }
-        }
-    }
-
-    .landing-footer-container {
-        flex-direction: row;
-    }
-}
-
-
-@media (width >= 768px) {
-    .landing-header-container {
-        padding: 0.75rem 24px;
-    }
-    
-    .landing-content {
-        padding: 32px 24px;
-    }
-
-    .hero-intro {
-        .headline {
-            @include display-lg;
-        }
-    }
-
-    .features-section {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .landing-footer-container {
-        padding: 16px 24px;
-    }
-}
-
-@media (width >= 1024px) {
-    .landing-header-container {
-        padding: 0.75rem 32px;
-    }
-
-    .landing-content {
-        padding: 40px 32px;
-    }
-
-    .hero-section {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-    }
-
-    .hero-intro {
-        grid-column: span 7 / span 7;
-    }
-
-    .hero-games {
-        grid-column: span 5 / span 5;
-    }
-
-    .landing-footer-container {
-        padding: 16px 32px;
     }
 }

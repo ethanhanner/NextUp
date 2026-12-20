@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TextInput } from '@shared/components/text-input/text-input';
@@ -17,6 +17,7 @@ export class Login {
   private fb = inject(FormBuilder);
   protected loginReq = {} as LoginRequest;
   protected loginForm: FormGroup;
+  errorMessage = signal<string | null>(null);
 
   constructor() {
     this.loginForm = this.fb.group({
@@ -26,6 +27,8 @@ export class Login {
   }
 
   login() {
+    this.errorMessage.set(null);
+    
     if (this.loginForm.valid) {
       const formData = { ...this.loginForm.value };
       this.authService.login(formData).subscribe({
@@ -33,7 +36,7 @@ export class Login {
           this.router.navigateByUrl('/');
         },
         error: error => {
-          console.log(error);
+          this.errorMessage.set(error.error ?? 'An unexpected error occurred.');
         }
       });
     }

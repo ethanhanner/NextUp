@@ -3,6 +3,14 @@
         <h1 class="headline">Log In</h1>
         <p class="instructions">Sign in to access your game backlog and reviews.</p>
     </header>
+
+    @if (errorMessage()) {
+        <div role="alert" class="error-alert">
+            <span class="material-symbols-outlined error-icon" aria-hidden="true">error</span>
+            <p class="error-message">{{ errorMessage() }}</p>
+        </div>
+    }
+
     <form [formGroup]="loginForm" class="login-form" (ngSubmit)="login()">
         <app-text-input label="Username" placeholder="Enter your username" formControlName="userName" />
         <app-text-input label="Password" placeholder="Enter your password" formControlName="password" type="password" />

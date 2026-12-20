@@ -1,3 +1,5 @@
+@use 'sass:map';
+@use 'variables' as *;
 @use '../base/theme';
 
 // Transitions
@@ -126,4 +128,17 @@
     font-weight: var(--font-medium);
     line-height: 16px;
     letter-spacing: 0px;
+}
+
+// Media query helper using the $breakpoints map
+@mixin respond-to($breakpoint) {
+    $value: map.get($breakpoints, $breakpoint);
+
+    @if $value != null {
+        @media (min-width: $value) {
+            @content;
+        }
+    } @else {
+        @error "Unknown breakpoint `#{$breakpoint}` in $breakpoints.";
+    }
 }

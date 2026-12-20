@@ -26,11 +26,11 @@ namespace API.Controllers
         public async Task<ActionResult<UserDto>> Login(LoginDto loginDto)
         {
             var user = await _unitOfWork.UserRepository.GetUserWithProfileByUsernameAsync(loginDto.UserName);
-            if (user == null) return Unauthorized("Invalid username or password");
-            if (user.Profile == null) return NotFound("User profile not found");
+            if (user == null) return Unauthorized("Invalid username or password. Please check your credentials and try again.");
+            if (user.Profile == null) return NotFound("User profile not found.");
 
             var result = await _userManager.CheckPasswordAsync(user, loginDto.Password);
-            if (!result) return Unauthorized("Invalid username or password");
+            if (!result) return Unauthorized("Invalid username or password. Please check your credentials and try again.");
 
             await SetRefreshTokenCookie(user);
             return await user.ToDto(_jwtTokenService);
@@ -57,8 +57,46 @@ namespace API.Controllers
 
             var user = await _unitOfWork.UserRepository.GetUserWithProfileByRefreshTokenAsync(refreshToken);
             if (user == null) return Unauthorized();
-            if (user.Profile == null) return NotFound("User profile not found");
+            if (user.Profile == null) return NotFound("User profile not found.");
 
+            await SetRefreshTokenCookie(user);
+            return await user.ToDto(_jwtTokenService);
+        }
+
+        [HttpPost("register")]
+        public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto)
+        {
+            var user = new AppUser
+            {
+                Email = registerDto.Email,
+                UserName = registerDto.UserName,
+                Profile = new Profile { }
+            };
+
+            var result = await _userManager.CreateAsync(user, registerDto.Password);
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                {
+                    switch (error.Code)
+                    {
+                        case "DuplicateEmail":
+                            ModelState.AddModelError(nameof(registerDto.Email), "There is already an account associated with that email address.");
+                            break;
+
+                        case "DuplicateUserName":
+                            ModelState.AddModelError(nameof(registerDto.UserName), "That username is already taken, please choose another.");
+                            break;
+
+                        default:
+                            ModelState.AddModelError("identity", error.Description);
+                            break;
+                    }
+                }
+                return ValidationProblem();
+            }
+
+            await _userManager.AddToRoleAsync(user, "Member");
             await SetRefreshTokenCookie(user);
             return await user.ToDto(_jwtTokenService);
         }

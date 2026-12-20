@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from "@angular/core";
 import { ApiClientService } from "@core/http/api-client-service";
 import { User } from "@core/models/user";
-import { LoginRequest } from "./requests";
+import { LoginRequest, RegisterRequest } from "./requests";
 import { ApiEndpoints } from "@core/http/endpoints";
 import { tap } from "rxjs";
 
@@ -41,6 +41,17 @@ export class AuthService {
         return this.api.post<{}, User>(ApiEndpoints.auth.refreshToken, {}).pipe(
             tap(user => {
                 if(user) {
+                    this.setCurrentUser(user);
+                    this.startTokenRefreshInterval();
+                }
+            })
+        );
+    }
+
+    register(request: RegisterRequest) {
+        return this.api.post<RegisterRequest, User>(ApiEndpoints.auth.register, request).pipe(
+            tap(user => {
+                if (user) {
                     this.setCurrentUser(user);
                     this.startTokenRefreshInterval();
                 }
