@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215125110_InitialCreate";
+    public override string LastMigrationId => "20261220164511_AddGamesAndRelatedEntities";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -98,6 +98,175 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUsers");
             });
 
+        modelBuilder.Entity("API.Models.Domain.BacklogEntry", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateOnly>("DateAdded")
+                    .HasColumnType("date");
+
+                b.Property<DateOnly?>("DateCompleted")
+                    .HasColumnType("date");
+
+                b.Property<DateOnly?>("DateDropped")
+                    .HasColumnType("date");
+
+                b.Property<DateOnly?>("DateStarted")
+                    .HasColumnType("date");
+
+                b.Property<string>("GameId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("PlatformId")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<int>("Status")
+                    .HasColumnType("int");
+
+                b.Property<int>("TimePlayed")
+                    .HasColumnType("int");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("GameId");
+
+                b.HasIndex("PlatformId");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("BacklogEntries");
+            });
+
+        modelBuilder.Entity("API.Models.Domain.EsrbRating", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Abbreviation")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("IgdbId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("IgdbId")
+                    .IsUnique();
+
+                b.ToTable("EsrbRatings");
+            });
+
+        modelBuilder.Entity("API.Models.Domain.Game", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<int?>("CoverArtId")
+                    .HasColumnType("int");
+
+                b.Property<DateTime>("CreatedDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<double>("CriticScore")
+                    .HasColumnType("float");
+
+                b.Property<int>("CriticScoreCount")
+                    .HasColumnType("int");
+
+                b.Property<int>("EsrbRatingId")
+                    .HasColumnType("int");
+
+                b.Property<int>("IgdbId")
+                    .HasColumnType("int");
+
+                b.Property<DateTime>("IgdbUpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime>("LastSyncedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateOnly>("ReleaseDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("Slug")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Summary")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("TimeToBeatCompletely")
+                    .HasColumnType("int");
+
+                b.Property<int>("TimeToBeatHastily")
+                    .HasColumnType("int");
+
+                b.Property<int>("TimeToBeatNormally")
+                    .HasColumnType("int");
+
+                b.Property<DateTime>("UpdatedDate")
+                    .HasColumnType("datetime2");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CoverArtId")
+                    .IsUnique()
+                    .HasFilter("[CoverArtId] IS NOT NULL");
+
+                b.HasIndex("EsrbRatingId");
+
+                b.HasIndex("IgdbId")
+                    .IsUnique();
+
+                b.ToTable("Games");
+            });
+
+        modelBuilder.Entity("API.Models.Domain.Genre", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<int>("IgdbId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Slug")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("IgdbId")
+                    .IsUnique();
+
+                b.ToTable("Genres");
+            });
+
         modelBuilder.Entity("API.Models.Domain.Image", b =>
             {
                 var id = b.Property<int>("Id")
@@ -113,6 +282,34 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Images");
+            });
+
+        modelBuilder.Entity("API.Models.Domain.Platform", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("Abbreviation")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("IgdbId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Slug")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("IgdbId")
+                    .IsUnique();
+
+                b.ToTable("Platforms");
             });
 
         modelBuilder.Entity("API.Models.Domain.Profile", b =>
@@ -136,6 +333,36 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("[ProfileImageId] IS NOT NULL");
 
                 b.ToTable("Profiles");
+            });
+
+        modelBuilder.Entity("GameGenre", b =>
+            {
+                b.Property<string>("GameId")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("GenresId")
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("GameId", "GenresId");
+
+                b.HasIndex("GenresId");
+
+                b.ToTable("GameGenre");
+            });
+
+        modelBuilder.Entity("GamePlatform", b =>
+            {
+                b.Property<string>("GameId")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("PlatformsId")
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("GameId", "PlatformsId");
+
+                b.HasIndex("PlatformsId");
+
+                b.ToTable("GamePlatform");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -271,6 +498,50 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
+        modelBuilder.Entity("API.Models.Domain.BacklogEntry", b =>
+            {
+                b.HasOne("API.Models.Domain.Game", "Game")
+                    .WithMany()
+                    .HasForeignKey("GameId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("API.Models.Domain.Platform", "Platform")
+                    .WithMany()
+                    .HasForeignKey("PlatformId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("API.Models.Domain.AppUser", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Game");
+
+                b.Navigation("Platform");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("API.Models.Domain.Game", b =>
+            {
+                b.HasOne("API.Models.Domain.Image", "CoverArt")
+                    .WithOne()
+                    .HasForeignKey("API.Models.Domain.Game", "CoverArtId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("API.Models.Domain.EsrbRating", "EsrbRating")
+                    .WithMany()
+                    .HasForeignKey("EsrbRatingId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("CoverArt");
+
+                b.Navigation("EsrbRating");
+            });
+
         modelBuilder.Entity("API.Models.Domain.Profile", b =>
             {
                 b.HasOne("API.Models.Domain.AppUser", "User")
@@ -287,6 +558,36 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("ProfileImage");
 
                 b.Navigation("User");
+            });
+
+        modelBuilder.Entity("GameGenre", b =>
+            {
+                b.HasOne("API.Models.Domain.Game", null)
+                    .WithMany()
+                    .HasForeignKey("GameId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("API.Models.Domain.Genre", null)
+                    .WithMany()
+                    .HasForeignKey("GenresId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("GamePlatform", b =>
+            {
+                b.HasOne("API.Models.Domain.Game", null)
+                    .WithMany()
+                    .HasForeignKey("GameId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("API.Models.Domain.Platform", null)
+                    .WithMany()
+                    .HasForeignKey("PlatformsId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

@@ -68,7 +68,9 @@ try
     var userManager = services.GetRequiredService<UserManager<AppUser>>();
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
     await context.Database.MigrateAsync();
-    await Seed.SeedAdmin(userManager, roleManager);
+    await Seed.SeedRolesAndAdmin(userManager, roleManager);
+    await Seed.SeedEsrbRatings(context);
+    await Seed.SeedPlatforms(context);
 }
 catch (Exception ex)
 {

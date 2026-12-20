@@ -1,0 +1,146 @@
+[
+  {
+    "IgdbId": 6,
+    "Abbreviation": "PC",
+    "Name": "PC",
+    "Slug": "win"
+  },
+  {
+    "IgdbId": 3,
+    "Abbreviation": "Linux",
+    "Name": "Linux",
+    "Slug": "linux"
+  },
+  {
+    "IgdbId": 14,
+    "Abbreviation": "Mac",
+    "Name": "Mac",
+    "Slug": "mac"
+  },
+  {
+    "IgdbId": 34,
+    "Abbreviation": "Android",
+    "Name": "Android",
+    "Slug": "android"
+  },
+  {
+    "IgdbId": 39,
+    "Abbreviation": "iOS",
+    "Name": "iOS",
+    "Slug": "ios"
+  },
+  {
+    "IgdbId": 167,
+    "Abbreviation": "PS5",
+    "Name": "Playstation 5",
+    "Slug": "ps5"
+  },
+  {
+    "IgdbId": 48,
+    "Abbreviation": "PS4",
+    "Name": "Playstation 4",
+    "Slug": "ps4"
+  },
+  {
+    "IgdbId": 9,
+    "Abbreviation": "PS3",
+    "Name": "Playstation 3",
+    "Slug": "ps3"
+  },
+  {
+    "IgdbId": 8,
+    "Abbreviation": "PS2",
+    "Name": "Playstation 2",
+    "Slug": "ps2"
+  },
+  {
+    "IgdbId": 7,
+    "Abbreviation": "PS1",
+    "Name": "Playstation",
+    "Slug": "ps"
+  },
+  {
+    "IgdbId": 46,
+    "Abbreviation": "PS Vita",
+    "Name": "Playstation Vita",
+    "Slug": "psvita"
+  },
+  {
+    "IgdbId": 38,
+    "Abbreviation": "PSP",
+    "Name": "PlayStation Portable",
+    "Slug": "psp"
+  },
+  {
+    "IgdbId": 169,
+    "Abbreviation": "Xbox Series X|S",
+    "Name": "Xbox Series X|S",
+    "Slug": "series-x-s"
+  },
+  {
+    "IgdbId": 49,
+    "Abbreviation": "Xbox One",
+    "Name": "Xbox One",
+    "Slug": "xboxone"
+  },
+  {
+    "IgdbId": 12,
+    "Abbreviation": "Xbox 360",
+    "Name": "Xbox 360",
+    "Slug": "xbox360"
+  },
+  {
+    "IgdbId": 11,
+    "Abbreviation": "Xbox",
+    "Name": "Xbox",
+    "Slug": "xbox"
+  },
+  {
+    "IgdbId": 508,
+    "Abbreviation": "Switch 2",
+    "Name": "Nintendo Switch 2",
+    "Slug": "switch-2"
+  },
+  {
+    "IgdbId": 130,
+    "Abbreviation": "Switch",
+    "Name": "Nintendo Switch",
+    "Slug": "switch"
+  },
+  {
+    "IgdbId": 41,
+    "Abbreviation": "Wii U",
+    "Name": "Wii U",
+    "Slug": "wiiu"
+  },
+  {
+    "IgdbId": 5,
+    "Abbreviation": "Wii",
+    "Name": "Wii",
+    "Slug": "wii"
+  },
+  {
+    "IgdbId": 21,
+    "Abbreviation": "GameCube",
+    "Name": "Nintendo GameCube",
+    "Slug": "ngc"
+  },
+  {
+    "IgdbId": 4,
+    "Abbreviation": "N64",
+    "Name": "Nintendo 64",
+    "Slug": "n64"
+  },
+  {
+    "IgdbId": 37,
+    "Abbreviation": "3DS",
+    "Name": "Nintendo 3DS",
+    "Slug": "3ds"
+  },
+  {
+    "IgdbId": 20,
+    "Abbreviation": "DS",
+    "Name": "Nintendo DS",
+    "Slug": "nds"
+  }
+]
