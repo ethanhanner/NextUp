@@ -1,3 +1,130 @@
-<p>main-layout works!</p>
+<div class="shell">
+    <aside class="desktop-nav-rail">
+        <div class="side-nav-container">
+            <a routerLink="/" class="logo-link">
+                <img src="/nextup_logo.png" alt="NextUp" class="logo-img" />
+            </a>
 
-<router-outlet />
+            <nav aria-label="Primary navigation" class="desktop-navigation">
+                <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+                    <span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a routerLink="/backlog" routerLinkActive="active" class="nav-link">
+                    <span class="material-symbols-outlined nav-icon" aria-hidden="true">bookmarks</span>
+                    <span class="nav-text">Backlog</span>
+                </a>
+                <a routerLink="/reviews" routerLinkActive="active" class="nav-link">
+                    <span class="material-symbols-outlined nav-icon" aria-hidden="true">stars</span>
+                    <span class="nav-text">Reviews</span>
+                </a>
+                <a routerLink="/profile" routerLinkActive="active" class="nav-link">
+                    <span class="material-symbols-outlined nav-icon" aria-hidden="true">person</span>
+                    <span class="nav-text">Profile</span>
+                </a>
+            </nav>
+        </div>
+
+        @if (authService.currentUser(); as user) {
+            <div class="user-profile">
+                <div class="user-menu-wrapper" #userMenuWrapper>
+                    <button type="button" aria-haspopup="menu" [attr.aria-expanded]="isUserMenuOpen()" class="user-menu-trigger" (click)="toggleUserMenu()">
+                        <span class="user-button-inner">
+                            <img [src]="user?.imageUrl || './user.png'" [alt]="user?.userName + ' avatar'" class="user-avatar" />
+                            <span class="user-name">{{ user.userName }}</span>
+                        </span>
+                        <span class="material-symbols-outlined expand-icon" aria-hidden="true">expand_more</span>
+                    </button>
+                    <div class="user-menu-dropdown" [class.open]="isUserMenuOpen()">
+                        <div role="menu" aria-label="User menu" class="user-menu-inner">
+                            <a routerLink="/profile" role="menuitem" class="dropdown-menu-item dropdown-profile-link" (click)="closeUserMenu()">
+                                <span class="material-symbols-outlined dropdown-item-icon" aria-hidden="true">person</span>
+                                <span class="dropdown-item-text">Profile</span>
+                            </a>
+                            <div class="divider-line"></div>
+                            <a (click)="closeUserMenu(); logout()" role="menuitem" class="dropdown-menu-item dropdown-logout-link">
+                                <span class="material-symbols-outlined dropdown-item-icon" aria-hidden="true">logout</span>
+                                <span class="dropdown-item-text">Log out</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </aside>
+
+    <header class="mobile-nav-top">
+        <a routerLink="/" class="logo-link">
+            <img src="/nextup_logo.png" alt="NextUp" class="logo-img" />
+        </a>
+
+        <nav aria-label="Tablet navigation" class="tablet-navigation">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>
+                <span class="nav-text">Home</span>
+            </a>
+            <a routerLink="/backlog" routerLinkActive="active" class="nav-link">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">bookmarks</span>
+                <span class="nav-text">Backlog</span>
+            </a>
+            <a routerLink="/reviews" routerLinkActive="active" class="nav-link">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">stars</span>
+                <span class="nav-text">Reviews</span>
+            </a>
+            <a routerLink="/profile" routerLinkActive="active" class="nav-link">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">person</span>
+                <span class="nav-text">Profile</span>
+            </a>
+        </nav>
+
+        @if (authService.currentUser(); as user) {
+            <div class="user-menu-wrapper" #userMenuWrapper>
+                <button type="button" aria-haspopup="menu" [attr.aria-expanded]="isUserMenuOpen()" class="user-menu-trigger" (click)="toggleUserMenu()">
+                    <img [src]="user?.imageUrl || './user.png'" [alt]="user?.userName + ' avatar'" class="user-avatar" />
+                    <span class="user-name">{{ user.userName }}</span>
+                    <span class="material-symbols-outlined expand-icon" aria-hidden="true">expand_more</span>
+                </button>
+                <div class="user-menu-dropdown" [class.open]="isUserMenuOpen()">
+                    <div role="menu" aria-label="User menu" class="user-menu-inner">
+                        <a routerLink="/profile" role="menuitem" class="dropdown-menu-item dropdown-profile-link" (click)="closeUserMenu()">
+                            <span class="material-symbols-outlined dropdown-item-icon" aria-hidden="true">person</span>
+                            <span class="dropdown-item-text">Profile</span>
+                        </a>
+                        <div class="divider-line"></div>
+                        <a (click)="closeUserMenu(); logout()" role="menuitem" class="dropdown-menu-item dropdown-logout-link">
+                            <span class="material-symbols-outlined dropdown-item-icon" aria-hidden="true">logout</span>
+                            <span class="dropdown-item-text">Log out</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </header>
+
+    <main class="main-content">
+        <div class="content-container">
+            <router-outlet />
+        </div>
+    </main>
+
+    <nav aria-label="Mobile navigation" class="mobile-navigation">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>
+            <span class="nav-text">Home</span>
+        </a>
+        <a routerLink="/backlog" routerLinkActive="active" class="nav-link">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">bookmarks</span>
+            <span class="nav-text">Backlog</span>
+        </a>
+        <a routerLink="/reviews" routerLinkActive="active" class="nav-link">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">stars</span>
+            <span class="nav-text">Reviews</span>
+        </a>
+        <a routerLink="/profile" routerLinkActive="active" class="nav-link">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">person</span>
+            <span class="nav-text">Profile</span>
+        </a>
+    </nav>
+</div>
+
+

@@ -7,6 +7,9 @@ import { guestGuard } from '@core/auth/guest-guard';
 import { Login } from '@features/auth/login/login';
 import { Register } from '@features/auth/register/register';
 import { Landing } from '@features/landing/landing';
+import { Backlog } from '@features/backlog/backlog';
+import { Reviews } from '@features/reviews/reviews';
+import { Profile } from '@features/profile/profile';
 
 export const routes: Routes = [
     // Authenticated routes
@@ -20,6 +23,18 @@ export const routes: Routes = [
                 path: '',
                 component: Home,
                 pathMatch: 'full'
+            },
+            {
+                path: 'backlog',
+                component: Backlog
+            },
+            {
+                path: 'reviews',
+                component: Reviews
+            },
+            {
+                path: 'profile',
+                component: Profile
             }
         ]
     },
