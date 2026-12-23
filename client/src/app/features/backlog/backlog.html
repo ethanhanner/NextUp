@@ -1,1 +1,9 @@
 <p>backlog works!</p>
+
+<button type="button" (click)="openAddGameDialog()">
+    Add Game
+</button>
+
+@if (showAddGameDialog()) {
+    <app-add-game-dialog (close)="closeAddGameDialog()" />
+}

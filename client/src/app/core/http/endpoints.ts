@@ -4,5 +4,8 @@ export const ApiEndpoints = {
         logout: 'auth/logout',
         register: 'auth/register',
         refreshToken: 'auth/refresh-token'
+    },
+    games: {
+        search: 'games/search'
     }
 }

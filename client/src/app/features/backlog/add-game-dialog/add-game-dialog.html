@@ -1,0 +1,35 @@
+<dialog #addGameDialog class="modal add-game-modal" (close)="close.emit()">
+    <header class="modal-header">
+        <div>
+            <h2 class="modal-title">Add Game to Backlog</h2>
+            <p class="modal-description">Search by game name to see details and add it to your list. Choose a platform to specify where you plan on playing the game.</p>
+        </div>
+        <button type="button" aria-label="Close dialog" class="close-btn-header" (click)="onClose()">
+            <span class="material-symbols-outlined close-icon" aria-hidden="true">close</span>
+        </button>
+    </header>
+    <div class="modal-body">
+        <div class="controls">
+            <div class="search-wrapper">
+                <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+                <input type="search" [formControl]="searchControl" aria-label="Search games by name" placeholder="Search games by name..." class="search-input">
+            </div>
+            <select aria-label="Select platform to play on" class="platform-select" [value]="selectedPlatformId() ?? ''" (change)="onPlatformChange($event)">
+                <option value="">All Platforms</option>
+            </select>
+        </div>
+
+        <div class="results">
+            @for (game of games(); track game.igdbId) {
+                <p>{{ game.name }} - {{ game.releaseDate }}</p>
+            } @empty {
+                <p>No games found.</p>
+            }
+        </div>
+    </div>
+    <footer class="modal-footer">
+        <button type="button" class="close-btn-footer" (click)="onClose()">
+            <span class="btn-text">Close</span>
+        </button>
+    </footer>
+</dialog>

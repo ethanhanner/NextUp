@@ -1,0 +1,154 @@
+@use 'abstracts' as *;
+
+.add-game-modal {
+    .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid var(--outline-variant);
+        padding: 24px;
+
+        .modal-title {
+            @include title-lg;
+            color: var(--on-surface);
+        }
+
+        .modal-description {
+            @include body-sm;
+            color: var(--on-surface-variant);
+            margin-top: 0.25rem;
+        }
+
+        .close-btn-header {
+            @include transition-color;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 2.25rem;
+            width: 2.25rem;
+            background-color: var(--surface-container-high);
+            color: var(--on-surface-variant);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+
+            .close-icon {
+                font-size: 20px;
+                letter-spacing: -0.1px;
+                font-weight: var(--font-semibold);
+            }
+        }
+    }
+
+    .modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px;
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+
+            @include respond-to('small') {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .search-wrapper {
+                position: relative;
+                display: flex;
+                flex: 1 1 0%;
+                align-items: center;
+                min-width: 0px;
+                background-color: var(--surface-container-low);
+                border-radius: 8px;
+                border: 1px solid var(--outline-variant);
+
+                &:focus-within {
+                    border: 2px solid var(--primary);
+                }
+
+                .search-icon {
+                    pointer-events: none;
+                    padding-left: 0.75rem;
+                    color: var(--outline);
+                }
+
+                .search-input {
+                    @include body-md;
+                    color: var(--on-surface);
+                    background-color: transparent;
+                    border-style: none;
+                    padding: 0.625rem 0.75rem;
+                    width: 100%;
+
+                    &:focus-visible {
+                        outline: none;
+                    }
+                }
+            }
+
+            .platform-select {
+                @include body-md;
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+                background-position: right 0.5rem center;
+                background-repeat: no-repeat;
+                background-size: 1.5em 1.5em;
+                flex-shrink: 0;
+                background-color: var(--surface-container-low);
+                border: 1px solid var(--outline-variant);
+                border-radius: 8px;
+                color: var(--on-surface);
+                padding: 0.625rem 2rem 0.625rem 0.75rem;
+
+                &:focus-visible {
+                    outline: none;
+                    border: 2px solid var(--primary);
+                }
+
+                @include respond-to('medium') {
+                    width: 11rem;
+                }
+            }
+        }
+
+        .results {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 18rem;
+            overflow-y: auto;
+        }
+    }
+
+    .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        background-color: var(--surface-container-low);
+        border-top: 1px solid var(--outline-variant);
+        border-bottom-right-radius: 16px;
+        border-bottom-left-radius: 16px;
+        padding: 24px;
+
+        .close-btn-footer {
+            @include transition-color;
+            background-color: var(--surface-container-high);
+            border: 1px solid var(--outline-variant);
+            border-radius: 8px;
+            color: var(--on-surface);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+
+            .btn-text {
+                @include label-lg;
+            }
+        }
+    }
+}

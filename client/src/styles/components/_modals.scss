@@ -1,0 +1,15 @@
+@use 'base/theme';
+
+.modal {
+    background-color: var(--surface-container);
+    border: 1px solid var(--outline-variant);
+    border-radius: 16px;
+    color: var(--on-surface);
+    padding: 0;
+    width: 100%;
+    max-width: 32rem;
+}
+
+.modal::backdrop {
+    background-color: rgb(from var(--scrim) r g b / 0.75);
+}

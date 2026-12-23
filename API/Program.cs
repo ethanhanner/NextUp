@@ -1,10 +1,13 @@
+using API.Common.Handlers;
 using API.Data;
 using API.Interfaces;
+using API.Models.Configuration;
 using API.Models.Domain;
 using API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
@@ -17,8 +20,19 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 });
 builder.Services.AddCors();
 
+builder.Services.Configure<IgdbApiSettings>(builder.Configuration.GetSection("IgdbApiSettings"));
+
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+builder.Services.AddTransient<AccessTokenHandler>();
+builder.Services.AddSingleton<IIgdbTokenService, IgdbTokenService>();
+
+builder.Services.AddHttpClient<IIgdbApiService, IgdbApiService>((sp, client) =>
+{
+    var options = sp.GetRequiredService<IOptions<IgdbApiSettings>>().Value;
+    client.BaseAddress = new Uri(options.BaseUrl);
+    client.DefaultRequestHeaders.Add("Client-ID", options.ClientId);
+}).AddHttpMessageHandler<AccessTokenHandler>();
 
 builder.Services.AddIdentityCore<AppUser>(options =>
 {
