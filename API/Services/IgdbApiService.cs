@@ -22,6 +22,7 @@ namespace API.Services
             var query = $"""
                             search "{sanitizedSearch}";
                             fields id, name, cover.id, cover.url, first_release_date, genres.id, genres.name, genres.slug, platforms.id, platforms.abbreviation, platforms.name, platforms.slug;
+                            where game_type != (1, 3, 5, 13, 14);
                             limit 10;
                          """;
             

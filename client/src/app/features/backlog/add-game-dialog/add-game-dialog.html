@@ -20,10 +20,40 @@
         </div>
 
         <div class="results">
-            @for (game of games(); track game.igdbId) {
-                <p>{{ game.name }} - {{ game.releaseDate }}</p>
-            } @empty {
-                <p>No games found.</p>
+            @if (!searchControl.value?.trim()) {
+                <p class="message">Start typing to search for games.</p>
+            } @else if (isSearching()) {
+                <p class="message">Searching for games...</p>
+            } @else {
+                @for (game of games(); track game.igdbId) {
+                    <div class="game-card" role="button" tabindex="0">
+                        <div class="game-card-inner">
+                            <img [src]="game.coverUrl || '/cover_art_missing.jpeg'" [alt]="game.name + ' Cover Art'" class="game-cover-img" />
+                            <div class="game-details">
+                                <div class="name-year-line">
+                                    <h3 class="name">{{ game.name }}</h3>
+                                    <span class="year">{{ game.releaseDate | date: 'yyyy' }}</span>
+                                </div>
+                                <p class="genre">{{ game.genres[0] }}</p>
+                                <div class="platforms" aria-label="Platforms">
+                                    @for (platform of game.platforms | slice:0:3; track platform) {
+                                        <span class="platform-badge">{{ platform }}</span>
+                                    }
+                                    @if (game.platforms.length > 3) {
+                                        <span class="platform-badge more">
+                                            +{{ game.platforms.length - 3 }} more
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" [attr.aria-label]="'Add ' + game.name + ' to backlog'" class="add-btn">
+                            <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+                        </button>
+                    </div>
+                } @empty {
+                    <p class="message">No matching games found. Try a different title.</p>
+                }
             }
         </div>
     </div>
