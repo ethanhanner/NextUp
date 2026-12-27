@@ -9,12 +9,14 @@ namespace API.Data
         private readonly AppDbContext _context;
         public IUserRepository UserRepository { get; private set; }
         public IGameRepository GameRepository { get; private set; }
+        public IBacklogRepository BacklogRepository { get; private set; }
 
         public UnitOfWork(AppDbContext context)
         {
             _context = context;
             UserRepository = new UserRepository(_context);
             GameRepository = new GameRepository(_context);
+            BacklogRepository = new BacklogRepository(_context);
         }
 
         public async Task<bool> Save()

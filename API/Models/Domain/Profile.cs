@@ -7,7 +7,7 @@ namespace API.Models.Domain
     {
         public string Id { get; set; } = null!;
         public string? Description { get; set; }
-        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedDate { get; set; }
         public int? ProfileImageId { get; set; }
         public Image? ProfileImage { get; set; }
 

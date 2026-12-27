@@ -13,6 +13,7 @@ namespace API.Data
         public DbSet<Genre> Genres { get; set; }
         public DbSet<Platform> Platforms { get; set; }
         public DbSet<BacklogEntry> BacklogEntries { get; set; }
+        public DbSet<Review> Reviews { get; set; }
 
         public AppDbContext(DbContextOptions options) : base(options)
         {
@@ -89,6 +90,80 @@ namespace API.Data
             builder.Entity<Platform>()
                 .HasIndex(p => p.IgdbId)
                 .IsUnique();
+
+            builder.Entity<Review>(entity =>
+            {
+                entity.HasKey(r => r.Id);
+
+                // Optional Platform relationship
+                entity.HasOne(r => r.PlatformPlayedOn)
+                    .WithMany()
+                    .HasForeignKey(r => r.PlatformId)
+                    .IsRequired(false)
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                // Required Game relationship
+                entity.HasOne(r => r.Game)
+                    .WithMany()
+                    .HasForeignKey(r => r.GameId)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                // Required AppUser relationship
+                entity.HasOne(r => r.User)
+                    .WithMany()
+                    .HasForeignKey(r => r.UserId)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                // Each user can review each game only once regardless of platform
+                entity.HasIndex(r => new { r.UserId, r.GameId })
+                    .IsUnique();
+            });
+        }
+
+        // Override SaveChangesAsync to automatically populate timestamps when present in an entity
+        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            var now = DateTime.UtcNow;
+
+            foreach (var entry in ChangeTracker.Entries())
+            {
+                if (entry.State == EntityState.Added)
+                {
+                    var createdDate = entry.Metadata.FindProperty("CreatedDate");
+
+                    if (createdDate != null)
+                    {
+                        entry.Property("CreatedDate").CurrentValue = now;
+                    }
+
+                    var updatedDate = entry.Metadata.FindProperty("UpdatedDate");
+
+                    if (updatedDate != null)
+                    {
+                        entry.Property("UpdatedDate").CurrentValue = now;
+                    }
+                }
+                else if (entry.State == EntityState.Modified)
+                {
+                    var updatedDate = entry.Metadata.FindProperty("UpdatedDate");
+
+                    if (updatedDate != null)
+                    {
+                        entry.Property("UpdatedDate").CurrentValue = now;
+                    }
+
+                    var createdDate = entry.Metadata.FindProperty("CreatedDate");
+
+                    if (createdDate != null)
+                    {
+                        entry.Property("CreatedDate").IsModified = false;
+                    }
+                }
+            }
+
+            return base.SaveChangesAsync(cancellationToken);
         }
     }
 }

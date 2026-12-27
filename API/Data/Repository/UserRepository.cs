@@ -13,6 +13,15 @@ namespace API.Data.Repository
             _context = context;
         }
 
+        public async Task<string> GetUserNameAsync(string userId)
+        {
+            return await _context.Users
+                .AsNoTracking()
+                .Where(u => u.Id == userId)
+                .Select(u => u.UserName!)
+                .SingleAsync();
+        }
+
         public async Task<AppUser?> GetUserWithProfileByRefreshTokenAsync(string refreshToken)
         {
             return await _context.Users

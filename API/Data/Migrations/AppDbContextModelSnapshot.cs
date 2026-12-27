@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261220164511_AddGamesAndRelatedEntities";
+    public override string LastMigrationId => "20261223231249_AddReviews";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -335,6 +335,50 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Profiles");
             });
 
+        modelBuilder.Entity("API.Models.Domain.Review", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Content")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTime>("CreatedDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("GameId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("PlatformId")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<int>("Rating")
+                    .HasColumnType("int");
+
+                b.Property<DateTime>("UpdatedDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("GameId");
+
+                b.HasIndex("PlatformId");
+
+                b.HasIndex("UserId", "GameId")
+                    .IsUnique();
+
+                b.ToTable("Reviews");
+            });
+
         modelBuilder.Entity("GameGenre", b =>
             {
                 b.Property<string>("GameId")
@@ -556,6 +600,32 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.SetNull);
 
                 b.Navigation("ProfileImage");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("API.Models.Domain.Review", b =>
+            {
+                b.HasOne("API.Models.Domain.Game", "Game")
+                    .WithMany()
+                    .HasForeignKey("GameId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("API.Models.Domain.Platform", "PlatformPlayedOn")
+                    .WithMany()
+                    .HasForeignKey("PlatformId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("API.Models.Domain.AppUser", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Game");
+
+                b.Navigation("PlatformPlayedOn");
 
                 b.Navigation("User");
             });

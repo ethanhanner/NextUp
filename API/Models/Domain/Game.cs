@@ -13,8 +13,8 @@
         public int TimeToBeatNormally { get; set; }
         public int TimeToBeatHastily { get; set; }
         public int TimeToBeatCompletely { get; set; }
-        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
-        public DateTime UpdatedDate { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedDate { get; set; }
+        public DateTime UpdatedDate { get; set; }
         public DateTime IgdbUpdatedAt { get; set; }
         public DateTime LastSyncedAt { get; set; }
 
