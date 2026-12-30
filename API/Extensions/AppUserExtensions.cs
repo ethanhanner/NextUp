@@ -12,6 +12,8 @@ namespace API.Extensions
             {
                 Id = user.Id,
                 UserName = user.UserName!,
+                Description = user.Profile?.Description ?? "",
+                HasAddedFirstGame = user.Profile?.HasAddedFirstGame ?? false,
                 ImageUrl = user.Profile?.ProfileImage?.FileName ?? "",
                 Token = await jwtTokenService.CreateToken(user)
             };

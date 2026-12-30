@@ -10,6 +10,7 @@ namespace API.Data
         public IUserRepository UserRepository { get; private set; }
         public IGameRepository GameRepository { get; private set; }
         public IBacklogRepository BacklogRepository { get; private set; }
+        public IReviewRepository ReviewRepository { get; private set; }
 
         public UnitOfWork(AppDbContext context)
         {
@@ -17,6 +18,7 @@ namespace API.Data
             UserRepository = new UserRepository(_context);
             GameRepository = new GameRepository(_context);
             BacklogRepository = new BacklogRepository(_context);
+            ReviewRepository = new ReviewRepository(_context);
         }
 
         public async Task<bool> Save()

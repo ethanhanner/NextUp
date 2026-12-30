@@ -5,6 +5,9 @@ export const ApiEndpoints = {
         register: 'auth/register',
         refreshToken: 'auth/refresh-token'
     },
+    dashboard: {
+        get: 'dashboard'
+    },
     games: {
         search: 'games/search'
     }

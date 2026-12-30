@@ -7,6 +7,7 @@ namespace API.Models.Domain
     {
         public string Id { get; set; } = null!;
         public string? Description { get; set; }
+        public bool HasAddedFirstGame { get; set; } = false;
         public DateTime CreatedDate { get; set; }
         public int? ProfileImageId { get; set; }
         public Image? ProfileImage { get; set; }

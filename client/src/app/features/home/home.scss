@@ -1,0 +1,53 @@
+@use 'abstracts' as *;
+
+.dashboard-header-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+
+    @include respond-to('small') {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .welcome-container {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .headline {
+            @include headline-lg;
+            color: var(--on-surface);
+            text-wrap: balance;
+        }
+
+        .message {
+            @include body-md;
+            color: var(--on-surface-variant);
+            max-width: 65ch;
+            text-wrap: pretty;
+        }
+    }
+
+    .btn {
+        flex-shrink: 0;
+        gap: 8px;
+        align-self: flex-start;
+        padding: 0.625rem 1.25rem;
+
+        @include respond-to('small') {
+            align-self: auto;
+        }
+
+        .btn-icon {
+            font-size: 20px;
+            letter-spacing: -0.1px;
+            font-weight: var(--font-semibold);
+        }
+
+        .btn-text {
+            @include label-lg;
+        }
+    }
+}

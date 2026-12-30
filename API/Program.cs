@@ -24,6 +24,7 @@ builder.Services.Configure<IgdbApiSettings>(builder.Configuration.GetSection("Ig
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddTransient<AccessTokenHandler>();
 builder.Services.AddSingleton<IIgdbTokenService, IgdbTokenService>();
 

@@ -14,10 +14,23 @@ namespace API.Services
 
         public async Task<DashboardDto> GetDashboardAsync(string userId)
         {
-            var userName = _unitOfWork.UserRepository.GetUserNameAsync(userId);
-            var stats = _unitOfWork.BacklogRepository.GetBacklogStatsAsync(userId);
+            var stats = await _unitOfWork.BacklogRepository.GetBacklogStatsAsync(userId);
+            var averageRating = await _unitOfWork.ReviewRepository.GetAverageRatingByUserAsync(userId);
+            var reviewCount = await _unitOfWork.ReviewRepository.GetReviewCountByUserAsync(userId);
+            var currentlyPlaying = await _unitOfWork.BacklogRepository.GetCurrentlyPlayingAsync(userId);
+            var recentReviews = await _unitOfWork.ReviewRepository.GetRecentReviewsByUserAsync(userId);
 
-            throw new NotImplementedException();
+            return new DashboardDto
+            {
+                BacklogTotalCount = stats?.Total ?? 0,
+                BacklogActiveCount = stats?.Active ?? 0,
+                CurrentlyPlayingCount = stats?.Playing ?? 0,
+                CompletedCount = stats?.Completed ?? 0,
+                ReviewCount = reviewCount,
+                AverageRating = averageRating,
+                CurrentlyPlaying = currentlyPlaying,
+                RecentReviews = recentReviews
+            };
         }
     }
 }

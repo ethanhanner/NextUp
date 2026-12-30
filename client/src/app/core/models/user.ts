@@ -1,7 +1,9 @@
 export type User = {
     id: string;
     userName: string;
-    token: string;
+    description: string;
+    hasAddedFirstGame: boolean;
     imageUrl?: string;
+    token: string;
     roles: string[];
 }

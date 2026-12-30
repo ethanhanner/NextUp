@@ -1,1 +1,44 @@
-<p>home works!</p>
+@if (currentUser(); as user) {
+    <section class="dashboard-header-section">
+        <div class="welcome-container">
+            @if (user.hasAddedFirstGame) {
+                <h1 class="headline">Welcome back, {{ user.userName }}</h1>
+                <p class="message">Pick up where you left off, track your active playtime, and check your latest reviews.</p>
+            } @else {
+                <h1 class="headline">Welcome to NextUp, {{ user.userName }}</h1>
+                <p class="message">Your backlog is ready. Add your first game to start tracking playtime and personal reviews.</p>
+            }
+        </div>
+        @if (user.hasAddedFirstGame) {
+            <a class="btn btn-primary">
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">bookmarks</span>
+                <span class="btn-text">Open Backlog</span>
+            </a>
+        } @else {
+            <a class="btn btn-primary">
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">add</span>
+                <span class="btn-text">Add First Game</span>            
+            </a>
+        }
+    </section>
+}
+
+
+
+
+<!-- @if (loading()) {
+    <div class="dashboard-loading">
+        <p>Loading your dashboard...</p>
+    </div>
+}
+@else if (error()) {
+    <div class="dashboard-error">
+        <p>{{ error() }}</p>
+
+        <button type="button" class="btn btn-primary" (click)="loadDashboard()">Refresh</button>
+    </div>
+}
+@else if (dashboard(); as data) {
+
+} -->
+

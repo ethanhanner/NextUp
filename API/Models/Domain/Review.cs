@@ -5,6 +5,7 @@
         public int Id { get; set; }
         public int Rating { get; set; }
         public required string Content { get; set; }
+        public int TimePlayed { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime UpdatedDate { get; set; }
 
