@@ -19,6 +19,8 @@ namespace API.Services
             var reviewCount = await _unitOfWork.ReviewRepository.GetReviewCountByUserAsync(userId);
             var currentlyPlaying = await _unitOfWork.BacklogRepository.GetCurrentlyPlayingAsync(userId);
             var recentReviews = await _unitOfWork.ReviewRepository.GetRecentReviewsByUserAsync(userId);
+            var estTimeToBeat = await _unitOfWork.BacklogRepository.GetRemainingTimeToBeatAsync(userId);
+            var loggedPlayingTime = await _unitOfWork.BacklogRepository.GetLoggedHoursForPlayingGamesAsync(userId);
 
             return new DashboardDto
             {
@@ -28,6 +30,8 @@ namespace API.Services
                 CompletedCount = stats?.Completed ?? 0,
                 ReviewCount = reviewCount,
                 AverageRating = averageRating,
+                EstTimeToBeatBacklog = estTimeToBeat,
+                LoggedHours = loggedPlayingTime,
                 CurrentlyPlaying = currentlyPlaying,
                 RecentReviews = recentReviews
             };

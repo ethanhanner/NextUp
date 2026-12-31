@@ -1,5 +1,13 @@
 @use 'abstracts' as *;
 
+.content-container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
 .dashboard-header-section {
     display: flex;
     flex-direction: column;
@@ -48,6 +56,143 @@
 
         .btn-text {
             @include label-lg;
+        }
+    }
+}
+
+.quick-stats-section {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+
+    @include respond-to('small') {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to('large') {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stat-block {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+        height: 100%;
+        background-color: var(--surface-container);
+        border: 1px solid var(--outline-variant);
+        border-radius: 12px;
+        padding: 16px;
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+
+            .title {
+                @include label-md;
+                color: var(--on-surface-variant);
+            }
+
+            .title-icon {
+                font-size: 20px;
+                letter-spacing: -0.1px;
+                font-weight: var(--font-semibold);
+            }
+        }
+
+        .stat-values {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+
+            .main-stat {
+                @include headline-md;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .sub-stat {
+                @include mono-sm;
+                color: var(--outline);
+            }
+        }
+
+        &.backlog-stats {
+            .stat-header {
+                .title-icon {
+                    color: var(--primary);
+                }
+            }
+
+            .stat-values {
+                .main-stat {
+                    color: var(--on-surface);
+                }
+
+                .sub-stat.has-value {
+                    color: var(--primary);
+                }
+            }
+        }
+
+        &.playing-stats {
+            .stat-header {
+                .title-icon {
+                    color: var(--secondary);
+                }
+            }
+
+            .stat-values {
+                .main-stat {
+                    color: var(--on-surface);
+                }
+
+                .sub-stat.has-value {
+                    color: var(--secondary);
+                }
+            }
+        }
+
+        &.completed-stats {
+            .stat-header {
+                .title-icon {
+                    color: var(--success);
+                }
+            }
+
+            .stat-values {
+                .main-stat {
+                    color: var(--on-surface);
+                }
+
+                .sub-stat.has-value {
+                    color: var(--success);
+                }
+            }
+        }
+
+        &.average-rating {
+            .stat-header {
+                .title-icon {
+                    color: var(--primary);
+                }
+            }
+
+            .stat-values {
+                .main-stat {
+                    color: var(--outline);
+
+                    &.has-value {
+                        color: var(--primary);
+                    }
+                }
+
+                .sub-stat.has-value {
+                    color: var(--on-surface-variant);
+                }
+            }
         }
     }
 }

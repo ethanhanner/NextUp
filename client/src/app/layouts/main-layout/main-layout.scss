@@ -253,14 +253,6 @@
     @include respond-to('large') {
         padding: 32px;
     }
-
-    .content-container {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        max-width: 72rem;
-        margin: 0 auto;
-    }
 }
 
 .mobile-navigation {

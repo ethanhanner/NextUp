@@ -8,6 +8,8 @@ export type Dashboard = {
     completedCount: number;
     reviewCount: number;
     averageRating: number | null;
+    estTimeToBeatBacklog: number;
+    loggedHours: number;
     currentlyPlaying: CurrentlyPlaying[];
     recentReviews: RecentReview[];
 }

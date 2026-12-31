@@ -1,44 +1,107 @@
-@if (currentUser(); as user) {
-    <section class="dashboard-header-section">
-        <div class="welcome-container">
+<div class="content-container">
+    @if (currentUser(); as user) {
+        <section class="dashboard-header-section">
+            <div class="welcome-container">
+                @if (user.hasAddedFirstGame) {
+                    <h1 class="headline">Welcome back, {{ user.userName }}</h1>
+                    <p class="message">Pick up where you left off, track your active playtime, and check your latest reviews.</p>
+                } @else {
+                    <h1 class="headline">Welcome to NextUp, {{ user.userName }}</h1>
+                    <p class="message">Your backlog is ready. Add your first game to start tracking playtime and personal reviews.</p>
+                }
+            </div>
             @if (user.hasAddedFirstGame) {
-                <h1 class="headline">Welcome back, {{ user.userName }}</h1>
-                <p class="message">Pick up where you left off, track your active playtime, and check your latest reviews.</p>
+                <a class="btn btn-primary">
+                    <span class="material-symbols-outlined btn-icon" aria-hidden="true">bookmarks</span>
+                    <span class="btn-text">Open Backlog</span>
+                </a>
             } @else {
-                <h1 class="headline">Welcome to NextUp, {{ user.userName }}</h1>
-                <p class="message">Your backlog is ready. Add your first game to start tracking playtime and personal reviews.</p>
+                <a class="btn btn-primary">
+                    <span class="material-symbols-outlined btn-icon" aria-hidden="true">add</span>
+                    <span class="btn-text">Add First Game</span>            
+                </a>
             }
+        </section>
+    }
+    
+    
+    @if (loading()) {
+        <div class="dashboard-loading">
+            <p>Loading your dashboard...</p>
         </div>
-        @if (user.hasAddedFirstGame) {
-            <a class="btn btn-primary">
-                <span class="material-symbols-outlined btn-icon" aria-hidden="true">bookmarks</span>
-                <span class="btn-text">Open Backlog</span>
-            </a>
-        } @else {
-            <a class="btn btn-primary">
-                <span class="material-symbols-outlined btn-icon" aria-hidden="true">add</span>
-                <span class="btn-text">Add First Game</span>            
-            </a>
-        }
-    </section>
-}
+    }
+    @else if (error()) {
+        <div class="dashboard-error">
+            <p>{{ error() }}</p>
+    
+            <button type="button" class="btn btn-primary" (click)="loadDashboard()">Refresh</button>
+        </div>
+    }
+    @else if (dashboard(); as data) {
+        <section class="quick-stats-section">
+            <!-- In Backlog -->
+            <article class="stat-block backlog-stats">
+                <header class="stat-header">
+                    <h2 class="title">In Backlog</h2>
+                    <span class="material-symbols-outlined title-icon" aria-hidden="true">sports_esports</span>
+                </header>
+                <div class="stat-values">
+                    <p class="main-stat">{{ data.backlogActiveCount }} Games</p>
+                    <span class="sub-stat" [class.has-value]="data.estTimeToBeatBacklog > 0">
+                        @if (data.estTimeToBeatBacklog > 0) { ~ }
+                        {{ data.estTimeToBeatBacklog | duration: 'hour' }} to beat
+                    </span>
+                </div>
+            </article>
+    
+            <!-- Currently Playing -->
+            <article class="stat-block playing-stats">
+                <header class="stat-header">
+                    <h2 class="title">Currently Playing</h2>
+                    <span class="material-symbols-outlined title-icon" aria-hidden="true">play_circle</span>
+                </header>
+                <div class="stat-values">
+                    <p class="main-stat">{{ data.currentlyPlayingCount }} Games</p>
+                    <span class="sub-stat" [class.has-value]="data.loggedHours > 0">
+                        {{ data.loggedHours | duration }} logged
+                    </span>
+                </div>
+            </article>
+    
+            <!-- Games Completed -->
+            <article class="stat-block completed-stats">
+                <header class="stat-header">
+                    <h2 class="title">Games Completed</h2>
+                    <span class="material-symbols-outlined title-icon" aria-hidden="true">task_alt</span>
+                </header>
+                <div class="stat-values">
+                    <p class="main-stat">{{ data.completedCount }}</p>
+                    @if (data.completedCount > 0) {
+                        <span class="sub-stat has-value">{{ backlogCompletionRate() }}% finish rate</span>
+                    } @else {
+                        <span class="sub-stat">No games finished yet</span>
+                    }
+                </div>
+            </article>
+    
+            <!-- Average Rating -->
+            <article class="stat-block average-rating">
+                <header class="stat-header">
+                    <h2 class="title">Average Rating</h2>
+                    <span class="material-symbols-outlined title-icon" aria-hidden="true">stars</span>
+                </header>
+                <div class="stat-values">
+                    @if (data.reviewCount > 0) {
+                        <p class="main-stat has-value">{{ data.averageRating | number: '1.1-1' }} / 10</p>
+                        <span class="sub-stat has-value">across {{ data.reviewCount }} reviews</span>
+                    } @else {
+                        <p class="main-stat">-- / 10</p>
+                        <span class="sub-stat">No reviews yet</span>
+                    }
+                </div>
+            </article>
+        </section>
+    }
+</div>
 
-
-
-
-<!-- @if (loading()) {
-    <div class="dashboard-loading">
-        <p>Loading your dashboard...</p>
-    </div>
-}
-@else if (error()) {
-    <div class="dashboard-error">
-        <p>{{ error() }}</p>
-
-        <button type="button" class="btn btn-primary" (click)="loadDashboard()">Refresh</button>
-    </div>
-}
-@else if (dashboard(); as data) {
-
-} -->
 
