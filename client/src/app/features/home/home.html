@@ -101,6 +101,59 @@
                 </div>
             </article>
         </section>
+
+        <section class="section currently-playing-section">
+            <header class="section-header">
+                <h2 class="header-title">Currently Playing</h2>
+                <a class="header-link">
+                    <span class="link-text">View backlog</span>
+                    <span class="material-symbols-outlined link-icon" aria-hidden="true">arrow_forward</span>
+                </a>
+            </header>
+            @for (game of data.currentlyPlaying; track game.gameId) {
+                <p>Game goes here</p>
+            } @empty {
+                <article class="no-content-article">
+                    <div class="icon-container">
+                        <span class="material-symbols-outlined icon" aria-hidden="true">sports_esports</span>
+                    </div>
+                    <div class="text-container">
+                        <h3 class="text-title">No games in progress yet</h3>
+                        <p class="text-message">Add a game to your backlog and mark it as Playing to track your hours and completion progress here.</p>
+                    </div>
+                    <a class="btn btn-primary add-game-btn">
+                        <span class="material-symbols-outlined btn-icon" aria-hidden="true">add</span>
+                        <span class="btn-text">Add a Game</span>
+                    </a>
+                </article>
+            }
+        </section>
+
+        <section class="section recent-reviews-section">
+            <header class="section-header">
+                <h2 class="header-title">Recent Reviews</h2>
+                <a class="header-link">
+                    <span class="link-text">All reviews</span>
+                    <span class="material-symbols-outlined link-icon" aria-hidden="true">arrow_forward</span>
+                </a>
+            </header>
+            @for (review of data.recentReviews; track review.reviewId) {
+                <p>Review goes here</p>
+            } @empty {
+                <article class="no-content-article">
+                    <div class="icon-container">
+                        <span class="material-symbols-outlined icon" aria-hidden="true">rate_review</span>
+                    </div>
+                    <div class="text-container">
+                        <h3 class="text-title">No reviews written yet</h3>
+                        <p class="text-message">Once you complete a game in your backlog, you can give it a score out of 10 and write down your thoughts.</p>
+                    </div>
+                    <a class="btn btn-secondary go-reviews-btn">
+                        <span class="btn-text">Go to Reviews</span>
+                    </a>
+                </article>
+            }
+        </section>
     }
 </div>
 
